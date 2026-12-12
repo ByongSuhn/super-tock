@@ -1027,6 +1027,94 @@ button,.card,.mtile,[data-a]{touch-action:manipulation;-webkit-user-select:none;
 .c4menu .joinrow .txt.code{flex:0 0 120px;width:120px;margin:0;text-align:center;font:900 20px system-ui;letter-spacing:4px;text-transform:uppercase}
 .c4menu .joinrow .lux-btn{flex:1;width:auto;margin:0}
 .corner-btns.arc{display:flex;gap:8px}
+/* ===================== Hold'em ===================== */
+.hemrec{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:8px;margin:4px 0 10px}
+.hemrec div{display:flex;flex-direction:column;align-items:center;padding:10px 4px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(240,196,92,.3)}
+.hemrec b{font:900 19px Cinzel,Georgia,serif;color:#f6d27a}.hemrec span{font:11px system-ui;color:#a99bbf}
+.up,.hemrec .up b{color:#4ade80!important}.down,.hemrec .down b{color:#ff6b6b!important}
+.hemmenu .lux-cta,.hemmenu .lux-btn{width:100%;margin-top:8px}
+.hemmenu .joinrow,.hlobby .joinrow{display:flex;gap:8px;margin-top:8px}
+.hemmenu .joinrow .txt.code{flex:0 0 120px;width:120px;margin:0;text-align:center;font:900 20px system-ui;letter-spacing:4px;text-transform:uppercase}
+.hemmenu .joinrow .lux-btn{flex:1;width:auto;margin:0}
+.hemsize{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:6px 0}
+.hemsize button{padding:10px 0;border-radius:12px;border:2px solid rgba(240,196,92,.35);background:rgba(0,0,0,.25);color:#f3e6c8;font:900 18px system-ui}
+.hemsize button.on{background:linear-gradient(180deg,#f6d27a,#c9932f);color:#2a1606;border-color:#f6d27a}
+.hlbl{max-height:52vh;overflow:auto;margin:8px 0}
+.hlbr{display:grid;grid-template-columns:28px 1fr auto;grid-template-rows:auto auto;align-items:center;column-gap:8px;padding:9px 6px;border-bottom:1px solid rgba(255,255,255,.08)}
+.hlbr em{grid-row:1/3;font:900 16px system-ui;color:#a99bbf;font-style:normal;text-align:center}
+.hlbr b{color:#f3e6c8;font:700 15px system-ui}.hlbr small{grid-column:2;color:#a99bbf;font:11px system-ui}
+.hlbr span{grid-column:3;grid-row:1/3;font:900 17px system-ui}
+.hlbr.me{background:rgba(240,196,92,.12);border-radius:10px}
+/* table */
+.hemgame{padding-bottom:calc(env(safe-area-inset-bottom) + 10px)}
+.hcode{text-align:center;color:#a99bbf;font:13px system-ui;margin:-4px 0 18px}.hcode b{color:#f6d27a;letter-spacing:2px}
+.hcode button{background:none;border:0;color:#f6d27a;font:700 13px system-ui;text-decoration:underline;padding:0}
+.hfelt{position:relative;width:min(100%,430px);margin:26px auto 26px;aspect-ratio:.86;background:none!important;box-shadow:none!important;border:0!important}
+.hfelt .rail{position:absolute;inset:6% 8%;border-radius:46%/40%;background:radial-gradient(ellipse at 50% 40%,#1f9a55,#11693a 60%,#0b4a29);
+  border:9px solid #5a3a1c;box-shadow:0 0 0 2px #f0c45c,0 14px 30px rgba(0,0,0,.6),inset 0 0 40px rgba(0,0,0,.45)}
+.hboard{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);display:flex;gap:4px}
+.hpot,.hres{position:absolute;left:50%;top:58%;transform:translateX(-50%);text-align:center;white-space:nowrap}
+.hpot{padding:4px 12px;border-radius:999px;background:rgba(0,0,0,.4);color:#f6d27a;font:800 14px system-ui}
+.hres{top:55%;padding:6px 12px;border-radius:12px;background:rgba(20,10,30,.88);border:1px solid #f0c45c;color:#f3e6c8;font:14px system-ui;animation:hpop .35s ease-out;z-index:6}
+.hres b{color:#f6d27a}.hres small{display:block;color:#cdb98a;font:12px system-ui}
+@keyframes hpop{from{transform:translateX(-50%) scale(.7);opacity:0}}
+.hseat{position:absolute;transform:translate(-50%,-50%);width:76px;display:flex;flex-direction:column;align-items:center;text-align:center;z-index:3}
+.hseat .hav{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:900 17px system-ui;color:#fff;background:#241634;border:3px solid var(--c);box-shadow:0 3px 8px rgba(0,0,0,.5)}
+.hseat b{max-width:76px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:2px;padding:1px 6px;border-radius:7px;background:rgba(10,5,18,.82);color:#f3e6c8;font:700 11.5px system-ui}
+.hseat > span{color:#f6d27a;font:800 11.5px system-ui;text-shadow:0 1px 2px #000}
+.hseat small{color:#a99bbf;font:9.5px system-ui;text-shadow:0 1px 2px #000}
+.hseat .hcards{position:absolute;top:-24px;left:50%;transform:translateX(-50%);display:flex;gap:2px;pointer-events:none;z-index:-1}
+.hseat.me .hcards{display:none}
+.hseat.fold{opacity:.5}.hseat.empty{opacity:.45}.hseat.empty .hav{border-style:dashed;border-color:#888}
+.hseat.act .hav{box-shadow:0 0 0 3px #f6d27a,0 0 16px #f6d27a}
+.hseat.win .hav{box-shadow:0 0 0 3px #4ade80,0 0 18px #4ade80}
+.htimer{position:absolute;top:-4px;left:50%;width:46px;height:46px;transform:translateX(-50%) rotate(-90deg);pointer-events:none}
+.htimer circle{fill:none;stroke:#f6d27a;stroke-width:3;stroke-dasharray:113;animation:hring linear forwards}
+@keyframes hring{to{stroke-dashoffset:113;stroke:#ff6b6b}}
+.hlast{position:absolute;bottom:-15px;left:50%;transform:translateX(-50%);padding:1px 6px;border-radius:6px;background:#f0c45c;color:#2a1606;font:900 10px system-ui;font-style:normal;white-space:nowrap;z-index:2}
+.hlast.f{background:#555;color:#ddd}.hlast.ai{background:#e5484d;color:#fff}
+.hdb{position:absolute;left:-4px;top:4px;width:18px;height:18px;border-radius:50%;background:#fff;color:#111;font:900 10px/18px system-ui;font-style:normal;box-shadow:0 1px 3px #000}
+.hbet{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:3px;padding:2px 7px 2px 3px;border-radius:999px;background:rgba(0,0,0,.55);color:#fff;font:800 11px system-ui;z-index:2}
+.hbet s{width:12px;height:12px;border-radius:50%;background:#e5484d;border:2px dashed #fff}
+/* cards */
+.pk{position:relative;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;font-style:normal;border-radius:5px;background:linear-gradient(160deg,#fffefa,#f1eadc);color:#1d1a24;box-shadow:0 2px 5px rgba(0,0,0,.45);flex:none}
+.pk b{font:900 1em/1 system-ui}.pk span{font-size:1em;line-height:1}
+.pk.red{color:#d7263d}
+.pk.dark{background:linear-gradient(165deg,#2a2140,#120c1f);color:#f3e6c8;box-shadow:0 0 0 1px #c9a24a,0 2px 5px rgba(0,0,0,.5)}.pk.dark.red{color:#ff6b7d}
+.pk.skin{background:var(--ci) var(--cp) / 1300% 500% no-repeat}
+.pk.back{background-size:cover;background-position:center}
+.pk.back.plain{background:repeating-linear-gradient(45deg,#8a1d2a 0 4px,#a9283a 4px 8px);box-shadow:0 0 0 2px #fff inset,0 2px 5px rgba(0,0,0,.45)}
+.pk.sm{width:24px;height:34px;font-size:10px;border-radius:3px}
+.pk.bd{width:37px;height:53px;font-size:15px}
+.pk.bd.slot{background:rgba(0,0,0,.18);box-shadow:inset 0 0 0 1px rgba(255,255,255,.15)}
+.pk.lg{width:64px;height:90px;font-size:26px;border-radius:8px}
+/* your area */
+.hmine{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:-6px}
+.hhole{display:flex;gap:6px}.hhole.fold{opacity:.4}
+.hhole .pk:first-child{transform:rotate(-4deg)}.hhole .pk:last-child{transform:rotate(4deg)}
+.hstr{color:#f6d27a;font:800 16px system-ui}
+.hnet{color:#a99bbf;font:12px system-ui}
+.hacts{display:flex;gap:8px;width:100%}
+.hb{flex:1;padding:14px 4px;border-radius:14px;border:0;font:900 15px system-ui;letter-spacing:.5px;color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.35)}
+.hb:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.35)}
+.hb.red{background:linear-gradient(180deg,#e5484d,#a8262b)}.hb.green{background:linear-gradient(180deg,#2fb36d,#1b7a47)}
+.hb.gold{background:linear-gradient(180deg,#f6d27a,#c9932f);color:#2a1606}.hb.ghost{background:rgba(255,255,255,.1)}
+.hraise{width:100%;display:flex;flex-direction:column;gap:8px}
+.hrv{text-align:center;color:#f3e6c8;font:15px system-ui}.hrv b{color:#f6d27a;font:900 20px system-ui}
+#hrs{width:100%;accent-color:#f0c45c;height:28px}
+.hrp{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.hrp button{padding:8px 0;border-radius:10px;border:1px solid rgba(240,196,92,.4);background:rgba(0,0,0,.3);color:#f3e6c8;font:700 13px system-ui}
+.hwait{color:#cbbfdc;font:14px system-ui;text-align:center;margin:6px 0}
+.hmine .lux-cta{width:100%}
+/* lobby */
+.hlobby .tog{margin:8px 0}
+.hlobs{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:10px 0}
+.hlob{display:flex;align-items:center;gap:8px;padding:8px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(240,196,92,.25)}
+.hlob .hav{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#241634;border:3px solid var(--c);color:#fff;font:900 14px system-ui}
+.hlob b{color:#f3e6c8;font:700 14px system-ui;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hlob small{color:#f6d27a;font:11px system-ui}
+.hlob.open{opacity:.55}
+.hlobby .lux-cta{width:100%;margin-top:10px}
+@media (max-height:740px){.hfelt{aspect-ratio:.95;margin:14px auto 18px}.pk.lg{width:54px;height:76px;font-size:22px}}
 
 </style>
 </head>
@@ -1034,7 +1122,7 @@ button,.card,.mtile,[data-a]{touch-action:manipulation;-webkit-user-select:none;
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script>window.SUPER_TOCK_FIREBASE = {"apiKey":"AIzaSyCN0eAzW7qH4pUAIQc6UZVzO-Is4Xve2wc","authDomain":"super-tock-7b8e2.firebaseapp.com","databaseURL":"https://super-tock-7b8e2-default-rtdb.firebaseio.com","projectId":"super-tock-7b8e2","storageBucket":"super-tock-7b8e2.firebasestorage.app","messagingSenderId":"70900079089","appId":"1:70900079089:web:5946d4b1a71152edb80c50","measurementId":"G-9B3N30TTK7"}; window.SUPER_TOCK_BOARDS = true; window.SUPER_TOCK_BUILD = '20261212004659';</script>
+<script>window.SUPER_TOCK_FIREBASE = {"apiKey":"AIzaSyCN0eAzW7qH4pUAIQc6UZVzO-Is4Xve2wc","authDomain":"super-tock-7b8e2.firebaseapp.com","databaseURL":"https://super-tock-7b8e2-default-rtdb.firebaseio.com","projectId":"super-tock-7b8e2","storageBucket":"super-tock-7b8e2.firebasestorage.app","messagingSenderId":"70900079089","appId":"1:70900079089:web:5946d4b1a71152edb80c50","measurementId":"G-9B3N30TTK7"}; window.SUPER_TOCK_BOARDS = true; window.SUPER_TOCK_BUILD = '20261212125536';</script>
 <div id="app"></div>
 <script>
 // ===== Super Tock engine (pure game logic, no DOM) =====
@@ -5854,8 +5942,17 @@ function arcadeHTML(){
       <div class="aart">${c4Mini()}</div>
       <div class="ainfo"><b>CONNECT 4</b><span>Four in a row wins</span><small>${s.w} wins · ${s.l} losses${s.streak > 1 ? ` · ${s.streak} in a row` : ''}</small></div>
     </button>
-    <div class="agame soon"><div class="aart">🂡</div><div class="ainfo"><b>TEXAS HOLD’EM</b><span>Coming soon</span></div></div>
+    <button class="agame hem" data-a="go-hem">
+      <div class="aart">${hemMini()}</div>
+      <div class="ainfo"><b>TEXAS HOLD’EM</b><span>$1,000 buy-in, 4 to 8 seats</span><small>${typeof HSTATS !== 'undefined' ? `Lifetime ${moneyS(HSTATS.net)} · ${HSTATS.hands} hands` : ''}</small></div>
+    </button>
   </div>`;
+}
+function hemMini(){
+  return `<svg viewBox="0 0 120 120"><ellipse cx="60" cy="64" rx="54" ry="40" fill="#5a3a1c" stroke="#f0c45c" stroke-width="3"/><ellipse cx="60" cy="64" rx="45" ry="31" fill="#14783f"/>
+    <g transform="translate(34 38) rotate(-12)"><rect width="30" height="42" rx="4" fill="#fff"/><text x="5" y="17" font-size="15" font-weight="900" fill="#d7263d" font-family="system-ui">A</text><text x="8" y="35" font-size="16" fill="#d7263d">♥</text></g>
+    <g transform="translate(56 34) rotate(10)"><rect width="30" height="42" rx="4" fill="#fff"/><text x="5" y="17" font-size="15" font-weight="900" fill="#111" font-family="system-ui">A</text><text x="8" y="35" font-size="16" fill="#111">♠</text></g>
+    <circle cx="28" cy="88" r="9" fill="#e5484d" stroke="#fff" stroke-width="2" stroke-dasharray="4 3"/><circle cx="92" cy="88" r="9" fill="#2a3fb8" stroke="#fff" stroke-width="2" stroke-dasharray="4 3"/></svg>`;
 }
 function c4Mini(){
   const pat = ['......', '1.....', '01....', '010...', '1001..', '0.....', '.....'];
@@ -6113,6 +6210,737 @@ if (typeof frState === 'function') {
 if (/[?&]c4=/.test(location.search) && NET) { screen = 'c4'; setTimeout(() => { const c = new URLSearchParams(location.search).get('c4'); if (c) c4Join(c); }, 600); }
 else if (screen === 'home' && !/[?&]join=/.test(location.search)) screen = 'arcade';
 render();
+
+// ===================== Texas Hold'em =====================
+// Play chips only. $1,000 buy-in, $5/$10 blinds, 4–8 seats, computers fill empty seats.
+// Online: the host's phone runs the table (games/hCODE). Public table state goes to pub; each player's
+// hole cards are encrypted to that player (ECDH + AES-GCM), so other players can't read them from the database.
+
+// ==== ENGINE START
+const HEM_SB = 5, HEM_BB = 10, HEM_BUY = 1000;
+const HRD = ['2','3','4','5','6','7','8','9','10','J','Q','K','A'], HSU = ['♠','♥','♦','♣'];
+const HRN = ['Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Jack','Queen','King','Ace'];
+const HRP = ['Twos','Threes','Fours','Fives','Sixes','Sevens','Eights','Nines','Tens','Jacks','Queens','Kings','Aces'];
+
+function hemStraight(mask){
+  for (let hi = 12; hi >= 4; hi--) { const m = 31 << (hi - 4); if ((mask & m) === m) return hi; }
+  return (mask & 0x100F) === 0x100F ? 3 : -1;                         // A-2-3-4-5
+}
+function hemPack(cat, ks){ let v = cat; for (let i = 0; i < 5; i++) v = v * 16 + (ks[i] !== undefined ? ks[i] + 1 : 0); return v; }
+// best hand from up to 7 cards (0..51; rank = c % 13, suit = c / 13); bigger number = better hand
+function eval7(cards){
+  const rc = new Array(13).fill(0), sc = [0, 0, 0, 0], sm = [0, 0, 0, 0]; let mask = 0;
+  for (const c of cards) { const r = c % 13, s = (c / 13) | 0; rc[r]++; sc[s]++; sm[s] |= 1 << r; mask |= 1 << r; }
+  let fs = -1; for (let s = 0; s < 4; s++) if (sc[s] >= 5) fs = s;
+  if (fs >= 0) { const sh = hemStraight(sm[fs]); if (sh >= 0) return hemPack(8, [sh]); }
+  const quads = [], trips = [], pairs = [], singles = [];
+  for (let r = 12; r >= 0; r--) { if (rc[r] === 4) quads.push(r); else if (rc[r] === 3) trips.push(r); else if (rc[r] === 2) pairs.push(r); else if (rc[r] === 1) singles.push(r); }
+  const kick = (ex, n) => { const k = []; for (let r = 12; r >= 0 && k.length < n; r--) if (rc[r] && !ex.includes(r)) k.push(r); return k; };
+  if (quads.length) return hemPack(7, [quads[0], ...kick([quads[0]], 1)]);
+  if (trips.length && (trips.length > 1 || pairs.length)) return hemPack(6, [trips[0], trips.length > 1 ? Math.max(trips[1], pairs[0] ?? -1) : pairs[0]]);
+  if (fs >= 0) { const k = []; for (let r = 12; r >= 0 && k.length < 5; r--) if (sm[fs] & (1 << r)) k.push(r); return hemPack(5, k); }
+  const st = hemStraight(mask); if (st >= 0) return hemPack(4, [st]);
+  if (trips.length) return hemPack(3, [trips[0], ...kick([trips[0]], 2)]);
+  if (pairs.length > 1) return hemPack(2, [pairs[0], pairs[1], ...kick([pairs[0], pairs[1]], 1)]);
+  if (pairs.length) return hemPack(1, [pairs[0], ...kick([pairs[0]], 3)]);
+  return hemPack(0, kick([], 5));
+}
+function hemName(v){
+  const k = [], cat = Math.floor(v / 1048576);
+  for (let i = 4; i >= 0; i--) k[4 - i] = Math.floor(v / Math.pow(16, i)) % 16 - 1;
+  switch (cat) {
+    case 8: return k[0] === 12 ? 'Royal flush' : `Straight flush, ${HRN[k[0]]} high`;
+    case 7: return `Four ${HRP[k[0]]}`;
+    case 6: return `Full house, ${HRP[k[0]]} full of ${HRP[k[1]]}`;
+    case 5: return `Flush, ${HRN[k[0]]} high`;
+    case 4: return `Straight, ${HRN[k[0]]} high`;
+    case 3: return `Three ${HRP[k[0]]}`;
+    case 2: return `Two pair, ${HRP[k[0]]} and ${HRP[k[1]]}`;
+    case 1: return `Pair of ${HRP[k[0]]}`;
+    default: return `${HRN[k[0]]} high`;
+  }
+}
+function hemShuffle(){ const d = [...Array(52).keys()]; for (let i = 51; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [d[i], d[j]] = [d[j], d[i]]; } return d; }
+function hemNew(size){
+  return {size, seats:Array(size).fill(null), hand:0, dealer:-1, street:-1, board:[], hole:{}, deck:[], bets:[], contrib:[], folded:[], allin:[], acted:[],
+    dealt:[], last:[], toAct:-1, curBet:0, minRaise:HEM_BB, raises:0, result:null, actN:0, started:false};
+}
+const hemRange = H => [...Array(H.size).keys()];
+function hemNext(H, from, pred){ for (let k = 1; k <= H.size; k++) { const i = (from + k) % H.size; if (pred(i)) return i; } return -1; }
+const hemPlayable = s => s && s.stack > 0 && !s.out && !s.leave;
+const hemNeeds = (H, k) => H.dealt[k] && !H.folded[k] && !H.allin[k] && (!H.acted[k] || H.bets[k] < H.curBet);
+const hemPot = H => H.contrib.reduce((a, b) => a + (b || 0), 0);
+function hemPut(H, i, x){ const s = H.seats[i]; x = Math.min(x, s.stack); s.stack -= x; H.bets[i] += x; H.contrib[i] += x; if (s.stack === 0) H.allin[i] = true; }
+function hemStart(H){
+  const ps = hemRange(H).filter(i => hemPlayable(H.seats[i]));
+  if (ps.length < 2) { H.street = -1; H.toAct = -1; return false; }
+  const n = H.size;
+  H.hand++; H.deck = hemShuffle(); H.board = []; H.hole = {}; H.result = null; H.raises = 0;
+  H.bets = Array(n).fill(0); H.contrib = Array(n).fill(0); H.folded = Array(n).fill(false); H.allin = Array(n).fill(false);
+  H.acted = Array(n).fill(false); H.last = Array(n).fill(''); H.dealt = Array(n).fill(false);
+  for (const i of ps) H.dealt[i] = true;
+  const isP = i => H.dealt[i];
+  H.dealer = hemNext(H, H.dealer < 0 ? Math.floor(Math.random() * n) : H.dealer, isP);
+  let sb, bb;
+  if (ps.length === 2) { sb = H.dealer; bb = hemNext(H, sb, isP); } else { sb = hemNext(H, H.dealer, isP); bb = hemNext(H, sb, isP); }
+  H.sbSeat = sb; H.bbSeat = bb;
+  for (const i of ps) H.hole[i] = [H.deck.pop(), H.deck.pop()];
+  hemPut(H, sb, HEM_SB); hemPut(H, bb, HEM_BB);
+  H.curBet = HEM_BB; H.minRaise = HEM_BB; H.street = 0;
+  H.toAct = hemNext(H, bb, k => hemNeeds(H, k));
+  if (H.toAct < 0 || hemRange(H).filter(k => H.dealt[k] && !H.allin[k]).length < 1) H.toAct = -1;
+  return true;
+}
+function hemOptions(H, i){
+  const s = H.seats[i], toCall = Math.min(H.curBet - H.bets[i], s.stack), maxTo = H.bets[i] + s.stack;
+  const others = hemRange(H).some(k => k !== i && H.dealt[k] && !H.folded[k] && !H.allin[k]);
+  return {toCall, canCheck: H.curBet - H.bets[i] <= 0, canRaise: maxTo > H.curBet && others, minTo: Math.min(H.curBet + H.minRaise, maxTo), maxTo};
+}
+function hemAct(H, i, a, amt){
+  if (H.toAct !== i || H.street < 0 || H.street > 3) return false;
+  const s = H.seats[i], o = hemOptions(H, i);
+  if (a === 'raise' && !o.canRaise) a = o.canCheck ? 'check' : 'call';
+  if (a === 'check' && !o.canCheck) a = 'fold';
+  if (a === 'fold') { if (o.canCheck) { a = 'check'; } else { H.folded[i] = true; H.last[i] = 'Fold'; } }
+  if (a === 'check') H.last[i] = 'Check';
+  else if (a === 'call') { if (o.toCall <= 0) H.last[i] = 'Check'; else { hemPut(H, i, o.toCall); H.last[i] = s.stack === 0 ? 'All-in' : 'Call'; } }
+  else if (a === 'raise') {
+    const to = Math.max(o.minTo, Math.min(o.maxTo, Math.round(+amt || 0))), wasBet = H.curBet === 0;
+    hemPut(H, i, to - H.bets[i]);
+    if (to - H.curBet >= H.minRaise) H.minRaise = to - H.curBet;
+    H.curBet = Math.max(H.curBet, to); H.raises++;
+    for (const k of hemRange(H)) if (k !== i) H.acted[k] = false;
+    H.last[i] = s.stack === 0 ? 'All-in' : wasBet ? 'Bet' : 'Raise';
+  }
+  H.acted[i] = true; H.actN++;
+  hemAdvance(H, i);
+  return true;
+}
+function hemAdvance(H, from){
+  const live = hemRange(H).filter(k => H.dealt[k] && !H.folded[k]);
+  if (live.length === 1) { hemFinish(H, live[0]); return; }
+  const nx = hemNext(H, from, k => hemNeeds(H, k));
+  if (nx >= 0) { H.toAct = nx; return; }
+  hemNextStreet(H);
+}
+// moves to the next street; when nobody (or only one player) can still bet, toAct is -1 and the caller deals out the rest
+function hemNextStreet(H){
+  if (H.street === 4) return;
+  H.bets.fill(0); H.curBet = 0; H.minRaise = HEM_BB; H.acted.fill(false); H.raises = 0;
+  for (const k of hemRange(H)) if (H.last[k] !== 'Fold' && H.last[k] !== 'All-in') H.last[k] = '';
+  if (H.street >= 3) { hemShowdown(H); return; }
+  H.street++;
+  H.deck.pop();                                                            // burn
+  if (H.street === 1) H.board.push(H.deck.pop(), H.deck.pop(), H.deck.pop()); else H.board.push(H.deck.pop());
+  const canAct = hemRange(H).filter(k => H.dealt[k] && !H.folded[k] && !H.allin[k]).length;
+  H.toAct = canAct <= 1 ? -1 : hemNext(H, H.dealer, k => hemNeeds(H, k));
+}
+function hemFinish(H, w){
+  const pot = hemPot(H);
+  H.seats[w].stack += pot;
+  H.result = {pot, winners:[{seat:w, amt:pot, name:null}], shown:{}};
+  H.street = 4; H.toAct = -1;
+}
+function hemShowdown(H){
+  const live = hemRange(H).filter(k => H.dealt[k] && !H.folded[k]);
+  const score = {}; for (const k of live) score[k] = eval7(H.hole[k].concat(H.board));
+  const levels = [...new Set(H.contrib.filter(x => x > 0))].sort((a, b) => a - b);
+  const won = {}, refund = {}; let prev = 0;
+  const order = k => (k - H.dealer - 1 + H.size) % H.size;              // left of the dealer gets odd chips
+  for (const L of levels) {
+    let amt = 0; for (const k of hemRange(H)) amt += Math.min(H.contrib[k] || 0, L) - Math.min(H.contrib[k] || 0, prev);
+    const putIn = hemRange(H).filter(k => (H.contrib[k] || 0) >= L);
+    let elig = live.filter(k => H.contrib[k] >= L);
+    if (!elig.length) { const mx = Math.max(...live.map(k => H.contrib[k])); elig = live.filter(k => H.contrib[k] === mx); }
+    if (putIn.length === 1 && elig.length === 1 && elig[0] === putIn[0]) { refund[elig[0]] = (refund[elig[0]] || 0) + amt; prev = L; continue; }
+    const best = Math.max(...elig.map(k => score[k])), ws = elig.filter(k => score[k] === best).sort((a, b) => order(a) - order(b));
+    const share = Math.floor(amt / ws.length); let rem = amt - share * ws.length;
+    for (const k of ws) { won[k] = (won[k] || 0) + share + (rem > 0 ? 1 : 0); if (rem > 0) rem--; }
+    prev = L;
+  }
+  for (const k in won) H.seats[k].stack += won[k];
+  for (const k in refund) H.seats[k].stack += refund[k];
+  const shown = {}; for (const k of live) shown[k] = H.hole[k];
+  H.result = {pot:hemPot(H), winners:Object.keys(won).map(Number).map(k => ({seat:k, amt:won[k], name:hemName(score[k])})).sort((a, b) => b.amt - a.amt), shown};
+  H.street = 4; H.toAct = -1;
+}
+
+// ---------- computer players ----------
+const BOT_PERS = {
+  shark:  {n:'Shark', e:'🦈', tight:0.00, aggr:0.65, bluff:0.12, call:0.00, slow:0.25},
+  rock:   {n:'Rock', e:'🪨', tight:0.10, aggr:0.45, bluff:0.03, call:0.00, slow:0},
+  maniac: {n:'Maniac', e:'🔥', tight:-0.10, aggr:0.90, bluff:0.28, call:0.03, slow:0},
+  station:{n:'Calling Station', e:'📞', tight:-0.06, aggr:0.15, bluff:0.02, call:0.16, slow:0},
+};
+const BOT_NAMES = ['Rocky', 'Moose', 'Dutch', 'Lefty', 'Slim', 'Big Al', 'Tex', 'Duke', 'Sully', 'Gus', 'Benny', 'Vic'];
+function hemEquity(hole, board, nOpp, sims){
+  if (nOpp <= 0) return 1;
+  const used = new Uint8Array(52); for (const c of hole) used[c] = 1; for (const c of board) used[c] = 1;
+  const rest = []; for (let c = 0; c < 52; c++) if (!used[c]) rest.push(c);
+  const need = 5 - board.length, k = need + 2 * nOpp; let score = 0;
+  for (let t = 0; t < sims; t++) {
+    for (let j = 0; j < k; j++) { const x = j + Math.floor(Math.random() * (rest.length - j)); const tmp = rest[j]; rest[j] = rest[x]; rest[x] = tmp; }
+    const b = board.concat(rest.slice(0, need)), mine = eval7(hole.concat(b));
+    let best = true, ties = 1;
+    for (let o = 0; o < nOpp; o++) { const v = eval7([rest[need + 2*o], rest[need + 2*o + 1]].concat(b)); if (v > mine) { best = false; break; } if (v === mine) ties++; }
+    if (best) score += 1 / ties;
+  }
+  return score / sims;
+}
+function hemDraw(hole, board){
+  if (board.length < 3 || board.length > 4) return false;
+  const all = hole.concat(board), sc = [0, 0, 0, 0]; let mask = 0;
+  for (const c of all) { sc[(c / 13) | 0]++; mask |= 1 << (c % 13); }
+  for (let s = 0; s < 4; s++) if (sc[s] === 4 && hole.some(c => ((c / 13) | 0) === s)) return true;
+  if (hemStraight(mask) >= 0) return false;
+  for (let lo = 0; lo <= 9; lo++) { let n = 0; for (let r = lo; r < lo + 4; r++) if (mask & (1 << r)) n++; if (n === 4) return true; }
+  return false;
+}
+const hemR5 = x => Math.max(HEM_BB, Math.round(x / 5) * 5);
+// reads: {pid: {f: times folded to a bet, n: times faced a bet}} — only the Shark uses them
+function hemBot(H, i, reads){
+  const s = H.seats[i], P = BOT_PERS[s.bot] || BOT_PERS.shark, o = hemOptions(H, i);
+  const opp = hemRange(H).filter(k => k !== i && H.dealt[k] && !H.folded[k]).length;
+  const pot = hemPot(H), r = Math.random();
+  let eq = hemEquity(H.hole[i], H.board, opp, H.street === 0 ? 220 : 380);
+  if (o.toCall > 0) eq *= (H.street > 0 ? 0.74 - Math.min(0.18, o.toCall / Math.max(1, pot) * 0.2) : 1) * Math.max(0.62, 1 - 0.09 * Math.max(0, H.raises - 1));   // a bet (and every re-raise) means a stronger hand
+  const rel = eq * (opp + 1), draw = hemDraw(H.hole[i], H.board);
+  let bluff = P.bluff;
+  if (s.bot === 'shark' && reads) {
+    const hum = hemRange(H).filter(k => k !== i && H.dealt[k] && !H.folded[k] && H.seats[k] && !H.seats[k].bot).map(k => reads[H.seats[k].pid]).filter(x => x && x.n >= 4);
+    if (hum.length) { const f = hum.reduce((a, x) => a + x.f / x.n, 0) / hum.length; bluff *= f > 0.6 ? 2.3 : f < 0.3 ? 0.3 : 1; }
+  }
+  const raiseTo = f => {
+    let to = H.street === 0 ? (H.curBet <= HEM_BB ? HEM_BB * 3 + HEM_BB * Math.max(0, hemRange(H).filter(k => H.dealt[k] && !H.folded[k] && H.bets[k] === HEM_BB && k !== H.bbSeat).length - 1) : H.curBet * 3)
+      : H.curBet + f * (pot + o.toCall);
+    to = hemR5(to * (0.9 + Math.random() * 0.2));
+    if (to > o.maxTo * 0.6) to = o.maxTo;                                   // if it's most of the stack, just shove
+    return Math.max(o.minTo, Math.min(o.maxTo, to));
+  };
+  if (o.canCheck) {
+    if (rel > 1.55 - P.aggr * 0.35 + P.tight) {
+      if (P.slow && rel > 2.3 && r < P.slow && H.street < 3) return {a:'check'};
+      return o.canRaise ? {a:'raise', amt:raiseTo(rel > 2.2 ? 0.75 : 0.55)} : {a:'check'};
+    }
+    if (o.canRaise && draw && r < P.aggr * 0.45) return {a:'raise', amt:raiseTo(0.5)};
+    if (o.canRaise && H.street > 0 && r < bluff * (opp <= 2 ? 1.3 : 0.6)) return {a:'raise', amt:raiseTo(0.5 + Math.random() * 0.25)};
+    if (o.canRaise && H.street === 0 && r < bluff * 0.5) return {a:'raise', amt:raiseTo(0)};
+    return {a:'check'};
+  }
+  const odds = o.toCall / (pot + o.toCall), need = odds + P.tight - P.call - (draw ? 0.07 : 0);
+  if ((H.street > 0 && eq >= need) || (H.street === 0 && (o.toCall <= HEM_BB ? rel > 1.12 + P.tight * 2 - P.call * 2 : eq >= need + 0.04 && rel > 1.25 + P.tight * 2 - P.call))) {
+    if (o.canRaise && rel > 2.0 - P.aggr * 0.6 && r < 0.35 + P.aggr * 0.5) {
+      if (P.slow && rel > 2.6 && r < P.slow && H.street < 3) return {a:'call'};
+      return {a:'raise', amt:raiseTo(0.7)};
+    }
+    return {a:'call'};
+  }
+  if (o.canRaise && H.street > 0 && H.street < 3 && r < bluff * 0.35 && o.toCall < pot * 0.6) return {a:'raise', amt:raiseTo(0.8)};
+  return {a:'fold'};
+}
+// ==== ENGINE END
+
+// ---------- stats ----------
+// online games build the leaderboard (users/$uid/hem); games vs computers are kept separately (hemoff)
+var HSTATS = LS.get('st.hem', {net:0, hands:0, won:0, big:0, sess:0});
+var HOFF = LS.get('st.hemoff', {net:0, hands:0, won:0, big:0, sess:0});
+function hemSaveStats(off){
+  LS.set('st.hem', HSTATS); LS.set('st.hemoff', HOFF);
+  try { if (ME && AUTH_ON) firebase.database().ref('users/' + ME.uid + '/' + (off ? 'hemoff' : 'hem')).set(off ? HOFF : HSTATS).catch(() => {}); } catch (e) {}
+}
+let hemPulled = null;
+function hemPull(){
+  if (!ME || !AUTH_ON || hemPulled === ME.uid) return; hemPulled = ME.uid;
+  try { firebase.database().ref('users/' + ME.uid).once('value').then(s => {
+    const u = s.val() || {}; let ch = false;
+    if (u.hem && (u.hem.hands || 0) > HSTATS.hands) { HSTATS = Object.assign({net:0, hands:0, won:0, big:0, sess:0}, u.hem); ch = true; }
+    if (u.hemoff && (u.hemoff.hands || 0) > HOFF.hands) { HOFF = Object.assign({net:0, hands:0, won:0, big:0, sess:0}, u.hemoff); ch = true; }
+    if (ch) { LS.set('st.hem', HSTATS); LS.set('st.hemoff', HOFF); if (screen === 'hem') render(); }
+  }).catch(() => { hemPulled = null; }); } catch (e) { hemPulled = null; }
+}
+function money(n){ return (n < 0 ? '−$' : '$') + Math.abs(Math.round(n)).toLocaleString('en-US'); }
+function moneyS(n){ return (n > 0 ? '+' : '') + money(n); }
+
+// ---------- table controller (offline, host, or guest) ----------
+const HM = {mode:null, code:null, H:null, pub:null, hole:null, holeHand:-1, unsub:[], timer:null, keys:null, peers:{}, sent:{}, procd:new Set(),
+  reads:{}, raise:false, raiseTo:0, size:LS.get('st.hemsize', 6), fill:true, sessKey:null, counted:{}, recvAt:0, closed:false, joined:false, seq:0, lastTo:null, lastN:-1};
+const hp = x => `games/h${HM.code}/${x}`;
+const myPidH = () => (typeof ON !== 'undefined' && ON.pid) || 'me';
+function hemMySeat(){ const p = HM.pub; if (!p) return -1; return p.seats.findIndex(s => s && s.pid === myPidH()); }
+function hemStop(){ for (const u of HM.unsub) try { u(); } catch (e) {} HM.unsub = []; clearTimeout(HM.timer); clearTimeout(HM.tick); }
+
+// encryption of hole cards
+const HCRYPTO = typeof crypto !== 'undefined' && crypto.subtle;
+const b64 = buf => btoa(String.fromCharCode(...new Uint8Array(buf)));
+const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+async function hkGen(){
+  if (!HCRYPTO) return null;
+  const kp = await crypto.subtle.generateKey({name:'ECDH', namedCurve:'P-256'}, true, ['deriveKey']);
+  const j = await crypto.subtle.exportKey('jwk', kp.publicKey);
+  return {priv:kp.privateKey, pub:{x:j.x, y:j.y}};
+}
+async function hkShared(priv, pub){
+  const pk = await crypto.subtle.importKey('jwk', {kty:'EC', crv:'P-256', x:pub.x, y:pub.y, ext:true}, {name:'ECDH', namedCurve:'P-256'}, false, []);
+  return crypto.subtle.deriveKey({name:'ECDH', public:pk}, priv, {name:'AES-GCM', length:256}, false, ['encrypt', 'decrypt']);
+}
+async function hkSeal(key, obj){
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  return {iv:b64(iv), ct:b64(await crypto.subtle.encrypt({name:'AES-GCM', iv}, key, new TextEncoder().encode(JSON.stringify(obj))))};
+}
+async function hkOpen(key, box){ return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM', iv:unb64(box.iv)}, key, unb64(box.ct)))); }
+
+function hemNewBot(H){
+  const used = new Set(H.seats.filter(Boolean).map(s => s.name)), kinds = Object.keys(BOT_PERS);
+  const counts = {}; for (const s of H.seats) if (s && s.bot) counts[s.bot] = (counts[s.bot] || 0) + 1;
+  const kind = kinds.slice().sort((a, b) => (counts[a] || 0) - (counts[b] || 0) || Math.random() - 0.5)[0];
+  const free = BOT_NAMES.filter(n => !used.has(n)), name = free[Math.floor(Math.random() * free.length)] || 'Bot';
+  return {name, bot:kind, pid:'bot' + Math.random().toString(36).slice(2, 7), col:COLORS[(H.seats.filter(Boolean).length + 2) % COLORS.length], stack:HEM_BUY, buy:HEM_BUY};
+}
+function hemMeSeat(){ return {name:(profile.name || (ME && ME.name) || 'You').trim().slice(0, 12) || 'You', pid:myPidH(), uid:ME ? ME.uid : null, col:myColor(), stack:HEM_BUY, buy:HEM_BUY}; }
+
+function hemPublish(){
+  const H = HM.H; if (!H) return;
+  const now = Date.now();
+  const pub = {v:++HM.seq, size:H.size, started:H.started, hand:H.hand, dealer:H.dealer, sbSeat:H.sbSeat ?? -1, bbSeat:H.bbSeat ?? -1, street:H.street,
+    board:H.board.slice(), curBet:H.curBet, minRaise:H.minRaise, toAct:H.toAct, pot:H.street >= 0 ? hemPot(H) : 0,
+    tl:H.deadline ? Math.max(0, H.deadline - now) : 0, result:H.result || null, host:myPidH(), hk:HM.keys ? HM.keys.pub : null, closed:HM.closed || false,
+    seats:H.seats.map((s, i) => s ? {name:s.name, pid:s.pid, uid:s.uid || null, bot:s.bot || null, col:s.col, stack:s.stack, buy:s.buy,
+      bet:H.bets[i] || 0, fold:!!H.folded[i], allin:!!H.allin[i], dealt:!!H.dealt[i], last:H.last[i] || '', out:!!s.out, leave:!!s.leave, wait:!!s.swap} : null)};
+  if (H.street === 4 && H.result) pub.shown = H.result.shown;
+  HM.pub = pub; HM.recvAt = now;
+  const me = hemMySeat(); HM.hole = me >= 0 && H.hole[me] ? H.hole[me] : null; HM.holeHand = H.hand;
+  if (HM.mode === 'host') {
+    NET.write(hp('pub'), pub);
+    for (const [i, s] of H.seats.entries()) {
+      if (!s || s.bot || s.pid === myPidH() || !H.hole[i]) continue;
+      const peer = HM.peers[s.pid]; if (!peer || HM.sent[s.pid] === H.hand + ':' + peer.kid) continue;
+      HM.sent[s.pid] = H.hand + ':' + peer.kid;
+      (async () => {
+        let box;
+        if (peer.key) box = Object.assign({h:H.hand}, await hkSeal(peer.key, {h:H.hand, c:H.hole[i]}));
+        else box = {h:H.hand, c:H.hole[i]};                                            // no WebCrypto (old browser)
+        NET.write(hp('hole/' + s.pid), box);
+      })().catch(() => { HM.sent[s.pid] = null; });
+    }
+  }
+  hemTrack();
+  if (screen === 'hemgame') hemPaint();
+}
+function hemChanged(){
+  const H = HM.H;
+  if (H.toAct >= 0 && (H.toAct !== HM.lastTo || H.actN !== HM.lastN)) { H.deadline = HM.mode === 'host' && !H.seats[H.toAct].bot ? Date.now() + 30000 : 0; }
+  if (H.toAct < 0) H.deadline = 0;
+  HM.lastTo = H.toAct; HM.lastN = H.actN;
+  hemPublish(); hemTickHost();
+}
+function hemTickHost(){
+  clearTimeout(HM.timer);
+  const H = HM.H; if (!H || !H.started || HM.closed) return;
+  if (H.street === 4 || H.street === -1) { HM.timer = setTimeout(hemNextHand, H.street === 4 ? 4500 : 1500); return; }
+  if (H.toAct < 0) { HM.timer = setTimeout(() => { hemNextStreet(H); hemChanged(); }, 1100); return; }
+  const i = H.toAct, s = H.seats[i];
+  if (s.bot) { HM.timer = setTimeout(() => { if (H.toAct !== i) return; const d = hemBot(H, i, HM.reads); hemDo(i, d.a, d.amt); }, 700 + Math.random() * 1000); return; }
+  if (s.leave) { HM.timer = setTimeout(() => hemDo(i, 'fold'), 300); return; }
+  if (H.deadline) HM.timer = setTimeout(() => {
+    if (H.toAct !== i) return;
+    s.to = (s.to || 0) + 1; if (s.to >= 2) s.out = true;
+    hemDo(i, 'check', 0, true);
+  }, Math.max(0, H.deadline - Date.now()));
+}
+function hemDo(i, a, amt, timedOut){
+  const H = HM.H; if (!H || H.toAct !== i) return;
+  const s = H.seats[i], o = hemOptions(H, i);
+  if (!s.bot && o.toCall > 0) { const r = HM.reads[s.pid] || (HM.reads[s.pid] = {f:0, n:0}); r.n++; if (a === 'fold' || (a === 'check' && !o.canCheck)) r.f++; }
+  if (!timedOut && !s.bot) s.to = 0;
+  if (!hemAct(H, i, a, amt)) return;
+  if (!s.bot && s.pid === myPidH()) HM.raise = false;
+  hemChanged();
+}
+function hemNextHand(){
+  const H = HM.H; if (!H) return;
+  for (let i = 0; i < H.size; i++) {
+    const s = H.seats[i]; if (!s) continue;
+    if (s.leave) { H.seats[i] = HM.fill ? hemNewBot(H) : null; continue; }
+    if (s.swap) { const w = s.swap; H.seats[i] = Object.assign({stack:HEM_BUY, buy:HEM_BUY}, w); continue; }
+    if (s.bot && s.stack <= 0) { s.stack = HEM_BUY; s.buy += HEM_BUY; }
+  }
+  if (HM.mode === 'host') NET.write(hp('act'), null);
+  HM.procd = new Set();
+  hemStart(H);
+  hemChanged();
+}
+// a player's intent (guests send these through the database; you call it directly)
+function hemIntent(pid, it){
+  const H = HM.H; if (!H) return;
+  const i = H.seats.findIndex(s => s && s.pid === pid); if (i < 0) return;
+  const s = H.seats[i];
+  if (['fold', 'check', 'call', 'raise'].includes(it.a)) { if (H.toAct === i && it.hand === H.hand) hemDo(i, it.a, it.amt); return; }
+  if (it.a === 'rebuy' && s.stack <= 0 && !(H.dealt[i] && !H.folded[i] && H.street >= 0 && H.street < 4)) { s.stack += HEM_BUY; s.buy += HEM_BUY; s.out = false; s.to = 0; hemChanged(); }
+  else if (it.a === 'back') { s.out = false; s.to = 0; hemChanged(); }
+}
+
+// ----- offline -----
+function hemOffline(size){
+  hemStop();
+  Object.assign(HM, {mode:'off', code:null, closed:false, raise:false, counted:{}, reads:{}, seq:0, lastTo:null, lastN:-1, sessKey:'off' + Date.now()});
+  const H = HM.H = hemNew(size);
+  H.seats[0] = hemMeSeat();
+  for (let i = 1; i < size; i++) H.seats[i] = hemNewBot(H);
+  H.started = true; HOFF.sess++;
+  screen = 'hemgame'; hemStart(H); hemChanged(); render();
+}
+// ----- host -----
+async function hemHost(size){
+  hemStop();
+  Object.assign(HM, {mode:'host', code:newCode(), closed:false, raise:false, counted:{}, reads:{}, peers:{}, sent:{}, procd:new Set(), seq:0, lastTo:null, lastN:-1});
+  HM.sessKey = 'h' + HM.code;
+  HM.keys = await hkGen().catch(() => null);
+  const H = HM.H = hemNew(size);
+  H.seats[0] = hemMeSeat();
+  await NET.write(`games/h${HM.code}`, {created:Date.now()});
+  HM.unsub.push(NET.watch(hp('join'), v => hemJoins(v || {})));
+  HM.unsub.push(NET.watch(hp('act'), v => {
+    for (const [k, it] of Object.entries(v || {})) { if (HM.procd.has(k) || !it) continue; HM.procd.add(k); hemIntent(it.pid, it); }
+  }));
+  screen = 'hemgame'; hemPublish(); render();
+}
+async function hemJoins(v){
+  const H = HM.H; if (!H) return;
+  let changed = false;
+  for (const [pid, j] of Object.entries(v)) {
+    if (!j || pid === myPidH()) continue;
+    const kid = j.pk ? j.pk.x.slice(0, 10) : 'plain';
+    if (!HM.peers[pid] || HM.peers[pid].kid !== kid) {
+      let key = null;
+      try { if (j.pk && HM.keys) key = await hkShared(HM.keys.priv, j.pk); } catch (e) {}
+      HM.peers[pid] = {kid, key}; changed = true;
+    }
+    let i = H.seats.findIndex(s => s && (s.pid === pid || (s.swap && s.swap.pid === pid)));
+    const info = {name:String(j.name || 'Player').slice(0, 12), pid, uid:j.uid || null, col:j.col || COLORS[1]};
+    if (i >= 0) { const s = H.seats[i]; if (s.pid === pid && s.leave) { s.leave = false; changed = true; } continue; }
+    i = H.seats.findIndex(s => !s);
+    if (i >= 0) { H.seats[i] = Object.assign({stack:HEM_BUY, buy:HEM_BUY}, info); changed = true; continue; }
+    i = H.seats.findIndex(s => s && s.bot && !s.swap);
+    if (i >= 0) {
+      if (!H.started || H.street === -1 || H.street === 4 || !H.dealt[i]) H.seats[i] = Object.assign({stack:HEM_BUY, buy:HEM_BUY}, info);
+      else H.seats[i].swap = info;                                             // takes over this computer after the hand
+      changed = true;
+    }
+    // otherwise the table is full of people: they watch
+  }
+  for (const [i, s] of H.seats.entries()) {
+    if (!s || s.bot || s.pid === myPidH()) continue;
+    if (!v[s.pid] && !s.leave) {
+      if (!H.started) H.seats[i] = null; else { s.leave = true; if (H.toAct === i) { hemDo(i, 'fold'); continue; } }
+      changed = true;
+    }
+  }
+  for (const s of H.seats) if (s && s.swap && !v[s.swap.pid]) { delete s.swap; changed = true; }
+  if (changed) { hemPublish(); if (H.started && (H.street === -1)) hemTickHost(); }
+}
+function hemDeal(){
+  const H = HM.H; if (!H || H.started) return;
+  if (HM.fill) for (let i = 0; i < H.size; i++) if (!H.seats[i]) H.seats[i] = hemNewBot(H);
+  if (H.seats.filter(Boolean).length < 2) { flash('You need at least one more player'); return; }
+  H.started = true; HSTATS.sess++;
+  hemStart(H); hemChanged();
+}
+function hemSetSize(n){
+  const H = HM.H; n = Math.max(4, Math.min(8, n)); HM.size = n; LS.set('st.hemsize', n);
+  if (!H || H.started) return;
+  const people = H.seats.filter(Boolean);
+  if (people.length > n) { flash('Too many players for that size'); return; }
+  const fresh = hemNew(n); fresh.seats = people.concat(Array(n - people.length).fill(null)); HM.H = fresh; hemPublish();
+}
+// ----- guest -----
+async function hemJoin(code){
+  code = String(code || '').trim().toUpperCase(); if (code.length !== 4) { flash('Enter the 4-letter code'); return false; }
+  hemStop();
+  const pub = await NET.read(`games/h${code}/pub`);
+  if (!pub || pub.closed) { flash('No poker table with that code'); return false; }
+  Object.assign(HM, {mode:'guest', code, H:null, pub, hole:null, holeHand:-1, closed:false, raise:false, counted:{}, sessKey:'h' + code, recvAt:Date.now()});
+  if (pub.host === myPidH()) { flash('That’s your own table'); return false; }
+  HM.keys = await hkGen().catch(() => null);
+  const me = hemMeSeat();
+  await NET.write(hp('join/' + myPidH()), {name:me.name, uid:me.uid, col:me.col, pk:HM.keys ? HM.keys.pub : null, at:Date.now()});
+  let shared = null, sharedFor = null;
+  const openHole = async box => {
+    if (!box || !HM.pub) return;
+    try {
+      let d;
+      if (box.ct) {
+        if (!HM.pub.hk || !HM.keys) return;
+        if (sharedFor !== HM.pub.hk.x) { shared = await hkShared(HM.keys.priv, HM.pub.hk); sharedFor = HM.pub.hk.x; }
+        d = await hkOpen(shared, box);
+      } else d = {h:box.h, c:box.c};
+      HM.hole = d.c; HM.holeHand = d.h; if (screen === 'hemgame') hemPaint();
+    } catch (e) {}
+  };
+  let lastBox = null;
+  HM.unsub.push(NET.watch(hp('pub'), v => {
+    if (!v) { HM.closed = true; if (screen === 'hemgame') hemPaint(); return; }
+    HM.pub = v; HM.recvAt = Date.now(); HM.closed = !!v.closed;
+    if (lastBox && HM.holeHand !== v.hand) openHole(lastBox);
+    if (v.toAct !== hemMySeat()) HM.raise = false;
+    hemTrack(); if (screen === 'hemgame') hemPaint();
+  }));
+  HM.unsub.push(NET.watch(hp('hole/' + myPidH()), box => { lastBox = box; openHole(box); }));
+  screen = 'hemgame'; render(); return true;
+}
+function hemSend(a, amt){
+  const p = HM.pub; if (!p) return;
+  const it = {pid:myPidH(), a, amt:amt || 0, hand:p.hand, at:Date.now()};
+  if (HM.mode === 'guest') NET.add(hp('act'), it); else hemIntent(myPidH(), it);
+}
+async function hemLeave(){
+  hemTrack(true);
+  if (HM.mode === 'host') { HM.closed = true; try { hemPublish(); setTimeout(() => NET.del(`games/h${HM.code}`), 4000); } catch (e) {} }
+  else if (HM.mode === 'guest' && HM.code) { try { await NET.write(hp('join/' + myPidH()), null); } catch (e) {} }
+  hemStop(); HM.mode = null; HM.H = null; HM.pub = null; HM.hole = null;
+}
+// your results: net = chips now − chips bought, added to your lifetime number
+function hemTrack(leaving){
+  const p = HM.pub, i = hemMySeat(); if (!p || i < 0 || !p.started) return;
+  const s = p.seats[i], off = HM.mode === 'off', S = off ? HOFF : HSTATS;
+  const bases = LS.get('st.hembase', {});
+  if (bases[HM.sessKey] === undefined) { bases[HM.sessKey] = S.net; const ks = Object.keys(bases); if (ks.length > 8) delete bases[ks[0]]; LS.set('st.hembase', bases); }
+  const settle = p.street === 4 || p.street === -1 || leaving;
+  if (!settle) return;
+  const net = bases[HM.sessKey] + s.stack - s.buy;
+  let ch = net !== S.net; S.net = net;
+  const hk = HM.sessKey + ':' + p.hand;
+  if (p.street === 4 && p.result && s.dealt && !HM.counted[hk]) {
+    HM.counted[hk] = 1; S.hands++; ch = true;
+    const w = p.result.winners.find(x => x.seat === i);
+    if (w) { S.won++; S.big = Math.max(S.big, w.amt); }
+  }
+  if (ch) hemSaveStats(off);
+}
+
+// ---------- cards ----------
+function pkCard(c, cls){
+  cls = cls || '';
+  const id = typeof myCards === 'function' ? myCards() : null;
+  if (c === undefined || c === null || c < 0) return id ? `<i class="pk back ${cls}" style="background-image:url(${cardBack(id)})"></i>` : `<i class="pk back plain ${cls}"></i>`;
+  const r = c % 13, s = (c / 13) | 0, R = HRD[r], S = HSU[s];
+  if (id) return `<i class="pk skin ${cls}" style="--ci:url(cards/${id}.webp);--cp:${RANK_COL[R] / 12 * 100}% ${SUIT_ROW[S] / 4 * 100}%" aria-label="${R}${S}"></i>`;
+  return `<i class="pk ${s === 1 || s === 2 ? 'red' : ''} ${profile.cards === 'dark' ? 'dark' : ''} ${cls}"><b>${R}</b><span>${S}</span></i>`;
+}
+
+// ---------- menu ----------
+function hemMenuHTML(){
+  hemPull();
+  const S = HSTATS, O = HOFF, n = HM.size;
+  const pre = (new URLSearchParams(location.search).get('hem') || '').toUpperCase();
+  return `<div class="scr lux hemmenu">${lhdr('', 'go-arcade').replace('SUPER TOCK', 'HOLD’EM')}
+    <div class="hemrec"><div class="${S.net > 0 ? 'up' : S.net < 0 ? 'down' : ''}"><b>${moneyS(S.net)}</b><span>Lifetime</span></div><div><b>${S.hands}</b><span>Hands</span></div><div><b>${money(S.big)}</b><span>Biggest pot</span></div></div>
+    <button class="lux-btn" data-a="hemlb">${ICON.trophy}<span>LEADERBOARD</span></button>
+    <h3 class="lh3">TABLE SIZE</h3>
+    <div class="hemsize">${[4,5,6,7,8].map(k => `<button class="${k === n ? 'on' : ''}" data-a="hemsz" data-v="${k}">${k}</button>`).join('')}</div>
+    <h3 class="lh3">VS COMPUTERS</h3>
+    <button class="lux-cta" data-a="hemoff"><span class="tri"></span> PLAY</button>
+    <p class="hint center">Practice games: ${moneyS(O.net)} over ${O.hands} hands. They don’t count toward the leaderboard.</p>
+    <h3 class="lh3">WITH FRIENDS</h3>
+    ${NET ? `<button class="lux-btn" data-a="hemhost">${ICON.crown}<span>HOST A TABLE</span></button>
+    <div class="joinrow"><input class="txt code" id="hemcode" maxlength="4" placeholder="CODE" value="${esc(pre)}" autocapitalize="characters" autocomplete="off"><button class="lux-btn" data-a="hemjoin">${ICON.people}<span>JOIN</span></button></div>
+    <p class="hint center">Computers fill any empty seats. Friends can join a table that’s already going, and they take over a computer’s seat after the hand.</p>` : '<p class="hint center">Online tables work on supertock.com.</p>'}
+    <h3 class="lh3">HOW IT WORKS</h3>
+    <p class="hint">Everyone buys in for $1,000 with $5 and $10 blinds. If you go broke you can rebuy for another $1,000, and it counts against you. Your lifetime number is everything you’ve won minus everything you’ve bought in for. Play chips only, no real money.</p>
+  </div>`;
+}
+let HLB = null, hlbErr = '';
+async function hemLoadLB(){
+  hlbErr = ''; HLB = null;
+  if (!AUTH_ON) { hlbErr = 'The leaderboard lives on supertock.com.'; return; }
+  try {
+    const snap = await withTimeout(firebase.database().ref('users').once('value'), 8000), all = snap.val() || {};
+    HLB = Object.entries(all).map(([uid, u]) => ({uid, name:u.name || 'Player', net:(u.hem && u.hem.net) || 0, hands:(u.hem && u.hem.hands) || 0, big:(u.hem && u.hem.big) || 0}))
+      .filter(x => x.hands > 0).sort((a, b) => b.net - a.net);
+  } catch (e) { hlbErr = 'Couldn’t load the leaderboard. Try again in a moment.'; }
+}
+function hemLBHTML(){
+  let body;
+  if (hlbErr) body = `<p class="hint center">${esc(hlbErr)}</p>`;
+  else if (!HLB) body = '<div class="spin" style="margin:30px auto"></div>';
+  else if (!HLB.length) body = '<p class="hint center">No online hands played yet. Host a table!</p>';
+  else body = `<div class="hlbl">${HLB.map((x, k) => `<div class="hlbr ${ME && x.uid === ME.uid ? 'me' : ''}"><em>${k + 1}</em><b>${esc(x.name)}</b><small>${x.hands} hands · best pot ${money(x.big)}</small><span class="${x.net > 0 ? 'up' : x.net < 0 ? 'down' : ''}">${moneyS(x.net)}</span></div>`).join('')}</div>`;
+  return `<div class="mpicker" id="hemlb"><div class="mbox"><h3>HOLD’EM LEADERBOARD</h3><p class="hint center">Lifetime winnings and losses from online tables.</p>${body}<button class="lux-btn" data-a="hemlbx"><span>CLOSE</span></button></div></div>`;
+}
+
+// ---------- the table ----------
+function hemGameHTML(){
+  const p = HM.pub;
+  const hdr = lhdr('', 'hemexit').replace('SUPER TOCK', 'HOLD’EM');
+  if (!p) return `<div class="scr lux hemgame">${hdr}<div class="spin" style="margin:60px auto"></div></div>`;
+  if (HM.closed) return `<div class="scr lux hemgame">${hdr}<p class="hint center" style="margin-top:40px">The host closed the table.</p><button class="lux-btn" data-a="hemexit"><span>BACK</span></button></div>`;
+  if (!p.started) return `<div class="scr lux hemgame">${hdr}${hemLobbyHTML(p)}</div>`;
+  const me = hemMySeat(), n = p.size, rot = me >= 0 ? me : 0;
+  const rx = 42, ry = 42;
+  let seats = '', bets = '';
+  const win = new Set((p.result && p.result.winners || []).map(w => w.seat));
+  const tl = p.tl ? Math.max(0, p.tl - (Date.now() - HM.recvAt)) : 0;
+  for (let i = 0; i < n; i++) {
+    const s = p.seats[i]; const k = (i - rot + n) % n, th = Math.PI / 2 + k * 2 * Math.PI / n;
+    const x = 50 + rx * Math.cos(th), y = 50 + ry * Math.sin(th);
+    if (!s) { seats += `<div class="hseat empty" style="left:${x}%;top:${y}%"><div class="hav">+</div><b>Open seat</b></div>`; continue; }
+    const shown = p.shown && p.shown[i];
+    const cards = s.dealt && !s.fold ? (shown ? pkCard(shown[0], 'sm') + pkCard(shown[1], 'sm') : i === me ? '' : pkCard(-1, 'sm') + pkCard(-1, 'sm')) : '';
+    const act = p.toAct === i && p.street >= 0 && p.street < 4, P = s.bot ? BOT_PERS[s.bot] : null;
+    const status = s.out ? 'Sitting out' : s.stack <= 0 && !s.dealt ? 'Broke' : s.wait ? 'Leaving' : s.leave ? 'Left' : s.last;
+    seats += `<div class="hseat ${act ? 'act' : ''} ${s.fold || !s.dealt ? 'fold' : ''} ${win.has(i) ? 'win' : ''} ${i === me ? 'me' : ''}" style="left:${x}%;top:${y}%">
+      ${act && tl ? `<svg class="htimer" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" style="animation-duration:30s;animation-delay:-${(30000 - tl) / 1000}s"/></svg>` : ''}
+      <div class="hav" style="--c:${s.col || '#888'}">${P ? P.e : esc((s.name || '?')[0].toUpperCase())}</div>
+      <b>${esc(s.name)}</b><span>${money(s.stack)}</span>${P ? `<small>${P.n}</small>` : ''}
+      <div class="hcards">${cards}</div>
+      ${status ? `<i class="hlast ${status === 'Fold' ? 'f' : status === 'All-in' ? 'ai' : ''}">${status}</i>` : ''}
+      ${p.dealer === i ? '<em class="hdb">D</em>' : ''}
+    </div>`;
+    if (s.bet > 0) { const bx = 50 + rx * 0.55 * Math.cos(th), by = 50 + ry * 0.55 * Math.sin(th); bets += `<div class="hbet" style="left:${bx}%;top:${by}%"><s></s>${money(s.bet)}</div>`; }
+  }
+  const board = [0,1,2,3,4].map(j => p.board[j] !== undefined ? pkCard(p.board[j], 'bd') : '<i class="pk bd slot"></i>').join('');
+  let center = `<div class="hpot">Pot ${money(p.pot)}</div>`;
+  if (p.street === 4 && p.result) center = `<div class="hres">${p.result.winners.map(w => `<div><b>${esc(p.seats[w.seat] ? p.seats[w.seat].name : 'Player')}</b> wins ${money(w.amt)}${w.name ? `<small>${w.name}</small>` : ''}</div>`).join('')}</div>`;
+  else if (p.street === -1) center = `<div class="hpot">Waiting for players…</div>`;
+  return `<div class="scr lux hemgame">${hdr}
+    ${HM.code ? `<div class="hcode">Table <b>${HM.code}</b>${HM.mode === 'host' ? ' · <button data-a="heminvite">Invite</button>' : ''}</div>` : ''}
+    <div class="hfelt"><div class="rail"></div><div class="hboard">${board}</div>${center}${bets}${seats}</div>
+    ${hemMineHTML(p, me)}
+    ${HM.inviteOpen ? hemInviteHTML() : ''}
+  </div>`;
+}
+function hemMineHTML(p, me){
+  if (me < 0) return `<div class="hmine"><p class="hint center">You’re watching. You’ll get a seat when one opens up.</p></div>`;
+  const s = p.seats[me];
+  const hole = s.dealt && HM.hole && HM.holeHand === p.hand ? HM.hole : null;
+  let strength = '';
+  if (hole && !s.fold) strength = hemName(eval7(hole.concat(p.board)));
+  const cards = hole ? `<div class="hhole ${s.fold ? 'fold' : ''}">${pkCard(hole[0], 'lg')}${pkCard(hole[1], 'lg')}</div>` : '';
+  let bar = '';
+  const myTurn = p.toAct === me && p.street >= 0 && p.street < 4;
+  if (s.out) bar = `<button class="lux-cta" data-a="hemback"><span>▶</span> I’M BACK</button><p class="hint center">You were sitting out after missing two turns.</p>`;
+  else if (s.stack <= 0 && !(s.dealt && !s.fold && p.street >= 0 && p.street < 4)) bar = `<button class="lux-cta" data-a="hemrebuy"><span>$</span> REBUY $1,000</button>`;
+  else if (myTurn) {
+    const toCall = Math.min(p.curBet - s.bet, s.stack), maxTo = s.bet + s.stack, minTo = Math.min(p.curBet + p.minRaise, maxTo);
+    const others = p.seats.some((o, k) => o && k !== me && o.dealt && !o.fold && !o.allin);
+    const canRaise = maxTo > p.curBet && others;
+    if (HM.raise && canRaise) {
+      const pot = p.pot, half = hemR5(p.curBet + (pot + toCall) / 2), full = hemR5(p.curBet + pot + toCall);
+      const clamp = v => Math.max(minTo, Math.min(maxTo, v));
+      if (!HM.raiseTo || HM.raiseTo < minTo || HM.raiseTo > maxTo) HM.raiseTo = minTo;
+      bar = `<div class="hraise">
+        <div class="hrv">${p.curBet === 0 ? 'Bet' : 'Raise to'} <b id="hrv">${money(HM.raiseTo)}</b></div>
+        <input type="range" id="hrs" min="${minTo}" max="${maxTo}" step="5" value="${HM.raiseTo}">
+        <div class="hrp"><button data-a="hrset" data-v="${minTo}">Min</button><button data-a="hrset" data-v="${clamp(half)}">½ Pot</button><button data-a="hrset" data-v="${clamp(full)}">Pot</button><button data-a="hrset" data-v="${maxTo}">All-in</button></div>
+        <div class="hacts"><button class="hb ghost" data-a="hrcancel">Back</button><button class="hb gold" data-a="hrgo">${p.curBet === 0 ? 'BET' : 'RAISE'}</button></div></div>`;
+    } else {
+      bar = `<div class="hacts">
+        ${toCall > 0 ? '<button class="hb red" data-a="hfold">FOLD</button>' : ''}
+        <button class="hb green" data-a="hcall">${toCall > 0 ? (toCall >= s.stack ? 'ALL-IN ' + money(toCall) : 'CALL ' + money(toCall)) : 'CHECK'}</button>
+        ${canRaise ? `<button class="hb gold" data-a="hraise">${p.curBet === 0 ? 'BET' : 'RAISE'}</button>` : ''}
+      </div>`;
+    }
+  } else if (p.street >= 0 && p.street < 4) {
+    const t = p.seats[p.toAct];
+    bar = `<p class="hwait">${s.fold ? 'You folded. ' : s.allin ? 'You’re all-in. ' : ''}${t ? `Waiting for ${esc(t.name)}…` : 'Dealing…'}</p>`;
+  } else bar = `<p class="hwait">${p.street === 4 ? 'Next hand coming up…' : 'Waiting for players…'}</p>`;
+  return `<div class="hmine">${cards}${strength ? `<div class="hstr">${strength}</div>` : ''}<div class="hnet">This table: <b class="${s.stack - s.buy >= 0 ? 'up' : 'down'}">${moneyS(s.stack - s.buy)}</b></div>${bar}</div>`;
+}
+function hemLobbyHTML(p){
+  const host = HM.mode === 'host', link = `${location.origin}${location.pathname}?hem=${HM.code}`;
+  const seats = p.seats.map((s, i) => `<div class="hlob ${s ? '' : 'open'}"><div class="hav" style="--c:${s ? s.col : '#444'}">${s ? esc(s.name[0].toUpperCase()) : '+'}</div><b>${s ? esc(s.name) : HM.fill ? 'Computer' : 'Open seat'}</b>${i === 0 ? '<small>Host</small>' : ''}</div>`).join('');
+  return `<div class="hlobby">
+    <div class="c4status"><b>Table ${HM.code}</b><span>${host ? 'Invite friends, then deal' : 'Waiting for the host to deal'}</span></div>
+    ${host ? `<div class="hemsize">${[4,5,6,7,8].map(k => `<button class="${k === p.size ? 'on' : ''}" data-a="hemsz" data-v="${k}">${k}</button>`).join('')}</div>
+      <div class="tog" data-a="hemfill"><div><b>Fill empty seats with computers</b><span>Friends can still join later and take over a computer’s seat</span></div><i class="${HM.fill ? 'on' : ''}"></i></div>` : ''}
+    <div class="hlobs">${seats}</div>
+    ${host ? `${hemInviteHTML(true)}<button class="lux-cta" data-a="hemdeal"><span class="tri"></span> DEAL</button>` : ''}
+  </div>`;
+}
+function hemInviteHTML(inline){
+  const link = `${location.origin}${location.pathname}?hem=${HM.code}`;
+  const fr = typeof FR !== 'undefined' && FR.uid ? Object.keys(FR.list).filter(u => frInfo(u).rank < 3) : [];
+  const inner = `<div class="invrow">${fr.map(u => `<button class="frbtn go" data-a="heminv" data-u="${esc(u)}">Invite ${esc((FR.on[u] && FR.on[u].n) || FR.list[u])}</button>`).join('')}
+    <button class="lux-btn" data-a="hemshare" data-link="${esc(link)}">${ICON.flag}<span>SHARE LINK</span></button></div>
+    <p class="hint center">${fr.length ? 'Friends online right now are listed above.' : 'Send the link, or have them enter the code in Hold’em.'}</p>`;
+  return inline ? `<div class="c4inv">${inner}</div>` : `<div class="mpicker" id="heminvs"><div class="mbox"><h3>INVITE TO TABLE ${HM.code}</h3>${inner}<button class="lux-btn" data-a="heminvx"><span>CLOSE</span></button></div></div>`;
+}
+let hemPaintQ = false;
+function hemPaint(){ if (hemPaintQ) return; hemPaintQ = true; requestAnimationFrame(() => { hemPaintQ = false; if (screen === 'hemgame') render(); }); }
+
+window.EXTRA_SCREENS = Object.assign(window.EXTRA_SCREENS || {}, {hem:() => hemMenuHTML() + (HM.lbOpen ? hemLBHTML() : ''), hemgame:hemGameHTML});
+
+window.addEventListener('input', e => {
+  if (e.target.id !== 'hrs') return;
+  HM.raiseTo = +e.target.value; const v = document.getElementById('hrv'); if (v) v.textContent = money(HM.raiseTo);
+}, true);
+window.addEventListener('click', async e => {
+  const t = e.target.closest('[data-a]'); if (!t) return;
+  const a = t.dataset.a; if (!/^(go-hem|hem|hr|hfold|hcall|hraise)/.test(a)) return;
+  e.stopPropagation(); e.preventDefault();
+  const p = HM.pub;
+  if (a === 'go-hem') { screen = 'hem'; render(); }
+  else if (a === 'hemsz') { if (HM.mode === 'host' && HM.H && !HM.H.started) hemSetSize(+t.dataset.v); else { HM.size = +t.dataset.v; LS.set('st.hemsize', HM.size); } render(); }
+  else if (a === 'hemoff') hemOffline(HM.size);
+  else if (a === 'hemhost') await hemHost(HM.size);
+  else if (a === 'hemjoin') await hemJoin((document.getElementById('hemcode') || {}).value);
+  else if (a === 'hemfill') { HM.fill = !HM.fill; render(); }
+  else if (a === 'hemdeal') hemDeal();
+  else if (a === 'hemexit') {
+    const me = hemMySeat();
+    if (p && p.started && me >= 0 && p.seats[me].dealt && !p.seats[me].fold && p.street >= 0 && p.street < 4 && !HM.closed && !confirm('Leave the table? You’ll fold this hand.')) return;
+    await hemLeave(); screen = 'hem'; render();
+  }
+  else if (a === 'hemlb') { HM.lbOpen = true; render(); await hemLoadLB(); if (HM.lbOpen) render(); }
+  else if (a === 'hemlbx') { HM.lbOpen = false; render(); }
+  else if (a === 'hfold') hemSend('fold');
+  else if (a === 'hcall') hemSend('call');
+  else if (a === 'hraise') { HM.raise = true; HM.raiseTo = 0; render(); }
+  else if (a === 'hrcancel') { HM.raise = false; render(); }
+  else if (a === 'hrset') { HM.raiseTo = +t.dataset.v; const s = document.getElementById('hrs'); if (s) s.value = HM.raiseTo; const v = document.getElementById('hrv'); if (v) v.textContent = money(HM.raiseTo); }
+  else if (a === 'hrgo') { const amt = HM.raiseTo; HM.raise = false; hemSend('raise', amt); }
+  else if (a === 'hemrebuy') hemSend('rebuy');
+  else if (a === 'hemback') hemSend('back');
+  else if (a === 'heminvite') { HM.inviteOpen = true; render(); }
+  else if (a === 'heminvx') { HM.inviteOpen = false; render(); }
+  else if (a === 'hemshare') {
+    const link = t.dataset.link;
+    try { if (navigator.share) { await navigator.share({title:'Hold’em', text:`Pull up a chair! Table ${HM.code}`, url:link}); return; } } catch (x) { return; }
+    try { await navigator.clipboard.writeText(link); flash('Link copied'); } catch (x) { flash('Code: ' + HM.code); }
+  }
+  else if (a === 'heminv') {
+    const u = t.dataset.u;
+    NET.add(frPath.inbox(u), {t:'inv', g:'hem', f:ME.uid, n:ME.name, c:'h' + HM.code, at:Date.now()});
+    t.textContent = 'Invited ✓'; t.disabled = true; flash('Invite sent');
+  }
+}, true);
+
+if (typeof busyPlaying === 'function') {
+  const _busyH = busyPlaying;
+  busyPlaying = function(){ return _busyH() || (screen === 'c4game' && C4.mode && !c4Result(C4.moves).over) || (screen === 'hemgame' && !!HM.mode && hemMySeat() >= 0); };
+}
+// friends: show "Playing Hold'em", invites and watching land at the table
+if (typeof frState === 'function') {
+  const _frStateH = frState;
+  frState = function(){
+    if (screen === 'hemgame' && HM.code && (HM.mode === 'host' || HM.mode === 'guest')) return {s:hemMySeat() >= 0 ? 'game' : 'watch', c:'h' + HM.code, gm:'hem'};
+    return _frStateH();
+  };
+  const _frGoH = frGo;
+  frGo = async function(code, watchPid){
+    if (code && /^h[A-Z0-9]{4}$/.test(code)) {
+      if (typeof frClose === 'function') frClose();
+      if (!(await hemJoin(code.slice(1)))) { screen = 'arcade'; render(); }
+      return;
+    }
+    return _frGoH(code, watchPid);
+  };
+  const _drawBannerH = drawBanner;
+  drawBanner = function(){ _drawBannerH(); const el = document.querySelector('#frban .tx'); const inv = typeof nextInvite === 'function' ? nextInvite() : null;
+    if (el && inv && /^h[A-Z0-9]{4}$/.test(inv.c || '')) el.innerHTML = `<b>${esc(inv.n || 'A friend')}</b> wants you at their poker table`; };
+  const _frInfoH = frInfo;
+  frInfo = function(uid){ const i = _frInfoH(uid); if (i.p && i.p.gm === 'hem' && i.rank === 1) i.txt = 'At the poker table'; return i; };
+}
+if (/[?&]hem=/.test(location.search) && NET) { screen = 'hem'; setTimeout(() => { const c = new URLSearchParams(location.search).get('hem'); if (c) hemJoin(c); }, 700); render(); }
 
 </script>
 </body>
