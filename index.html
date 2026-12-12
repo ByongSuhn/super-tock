@@ -1122,7 +1122,7 @@ button,.card,.mtile,[data-a]{touch-action:manipulation;-webkit-user-select:none;
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script>window.SUPER_TOCK_FIREBASE = {"apiKey":"AIzaSyCN0eAzW7qH4pUAIQc6UZVzO-Is4Xve2wc","authDomain":"super-tock-7b8e2.firebaseapp.com","databaseURL":"https://super-tock-7b8e2-default-rtdb.firebaseio.com","projectId":"super-tock-7b8e2","storageBucket":"super-tock-7b8e2.firebasestorage.app","messagingSenderId":"70900079089","appId":"1:70900079089:web:5946d4b1a71152edb80c50","measurementId":"G-9B3N30TTK7"}; window.SUPER_TOCK_BOARDS = true; window.SUPER_TOCK_BUILD = '20261212125536';</script>
+<script>window.SUPER_TOCK_FIREBASE = {"apiKey":"AIzaSyCN0eAzW7qH4pUAIQc6UZVzO-Is4Xve2wc","authDomain":"super-tock-7b8e2.firebaseapp.com","databaseURL":"https://super-tock-7b8e2-default-rtdb.firebaseio.com","projectId":"super-tock-7b8e2","storageBucket":"super-tock-7b8e2.firebasestorage.app","messagingSenderId":"70900079089","appId":"1:70900079089:web:5946d4b1a71152edb80c50","measurementId":"G-9B3N30TTK7"}; window.SUPER_TOCK_BOARDS = true; window.SUPER_TOCK_BUILD = '20261212130206';</script>
 <div id="app"></div>
 <script>
 // ===== Super Tock engine (pure game logic, no DOM) =====
@@ -5888,7 +5888,7 @@ function c4AI(moves, level){
     for (const c of legal) if (wins(c, h[c], me)) return c;
     return legal[Math.floor(Math.random() * legal.length)];
   }
-  const depth = level === 'easy' ? 2 : level === 'medium' ? 4 : level === 'one' ? 6 : 8;
+  const depth = level === 'easy' ? 2 : level === 'medium' ? 4 : 6;
   let bestC = legal[0], bestV = -1e9; const vals = [];
   for (const c of legal) {
     g[c * C4H + h[c]] = me; h[c]++;
@@ -5897,7 +5897,7 @@ function c4AI(moves, level){
     vals.push([c, v]);
     if (v > bestV) { bestV = v; bestC = c; }
   }
-  if (level === 'one' && Math.abs(bestV) < 50000) {          // mix it up among near-equal moves so games aren't repeats
+  if (Math.abs(bestV) < 50000) {          // mix it up among near-equal moves so games aren't repeats
     const close = vals.filter(([, v]) => v >= bestV).map(([c]) => c);
     return close[Math.floor(Math.random() * close.length)];
   }
@@ -5973,6 +5973,7 @@ function c4MenuHTML(){
   return `<div class="scr lux c4menu">${lhdr('', 'go-arcade').replace('SUPER TOCK', 'CONNECT 4')}
     <div class="c4rec"><div><b>${s.w}</b><span>Wins</span></div><div><b>${s.l}</b><span>Losses</span></div><div><b>${s.d}</b><span>Draws</span></div><div><b>${s.best}</b><span>Best streak</span></div></div>
     <h3 class="lh3">VS COMPUTER</h3>
+    <div class="lseg">${lb('easy', 'Easy')}${lb('medium', 'Medium')}${lb('hard', 'Hard')}</div>
     <button class="lux-cta" data-a="c4cpu"><span class="tri"></span> PLAY</button>
     <h3 class="lh3">VS A FRIEND</h3>
     ${NET ? `<button class="lux-btn" data-a="c4host">${ICON.crown}<span>HOST A GAME</span></button>
@@ -6158,7 +6159,7 @@ window.addEventListener('click', async e => {
   if (a === 'go-arcade') { stop(); screen = 'arcade'; render(); }
   else if (a === 'go-tock') { stop(); screen = 'home'; render(); }
   else if (a === 'go-c4') { stop(); screen = 'c4'; render(); }
-  else if (a === 'c4lvl') { stop(); C4.level = t.dataset.v; LS.set('st.c4lvl', C4.level); render(); }
+  else if (a === 'c4lvl') { stop(); C4.level = t.dataset.v; LS.set('st.c4lvl2', C4.level); render(); }
   else if (a === 'c4cpu') { stop(); c4Start('cpu'); }
   else if (a === 'c4pass') { stop(); c4Start('pass'); }
   else if (a === 'c4again') { stop(); c4Start(C4.mode); }
@@ -6182,7 +6183,7 @@ window.addEventListener('click', async e => {
     t.textContent = 'Invited ✓'; t.disabled = true; flash('Invite sent');
   }
 }, true);
-C4.level = 'one';
+C4.level = LS.get('st.c4lvl2', 'medium');
 
 // friends: presence, invites and joining/watching land in Connect 4
 if (typeof frState === 'function') {
