@@ -971,6 +971,62 @@ body.saver .boardwrap svg [style*="blur"]{filter:none!important}
 html,body{touch-action:manipulation;-webkit-text-size-adjust:100%;overscroll-behavior:none}
 *{-webkit-tap-highlight-color:transparent}
 button,.card,.mtile,[data-a]{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+/* ===================== Arcade ===================== */
+.arcade{padding-top:calc(env(safe-area-inset-top) + 14px)}
+.corner-btns.arc{position:absolute;right:14px;top:calc(env(safe-area-inset-top) + 12px)}
+.arcback{position:absolute;left:14px;top:calc(env(safe-area-inset-top) + 12px);z-index:3;font:900 26px/1 system-ui}
+.arctitle{display:flex;flex-direction:column;align-items:center;margin:18px 0 18px;color:#f3e6c8}
+.arctitle small{font:800 12px system-ui;letter-spacing:6px;color:#a99bbf}
+.arctitle b{font:900 46px Cinzel,Georgia,serif;letter-spacing:6px;background:linear-gradient(180deg,#fff1b8,#f0c45c 55%,#a8721f);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 rgba(0,0,0,.4))}
+.arctitle span{font:600 14px system-ui;color:#cbbfdc}
+.agame{display:flex;align-items:center;gap:14px;width:100%;margin:0 0 14px;padding:14px;border-radius:22px;text-align:left;cursor:pointer;color:#f3e6c8;
+  background:linear-gradient(160deg,rgba(74,42,112,.9),rgba(26,14,44,.95));border:2px solid rgba(240,196,92,.7);box-shadow:0 10px 26px rgba(0,0,0,.45)}
+.agame:active{transform:scale(.98)}
+.agame .aart{flex:none;width:96px;height:96px;display:grid;place-items:center;border-radius:16px;background:rgba(0,0,0,.28);overflow:hidden;font-size:60px}
+.agame .aart svg{width:100%;height:100%}
+.agame.tock .aart svg{transform:scale(1.05)}
+.agame .ainfo{display:flex;flex-direction:column;gap:2px;min-width:0}
+.agame .ainfo b{font:900 22px Cinzel,Georgia,serif;color:#f6d27a;letter-spacing:1px}
+.agame .ainfo span{font:600 14px system-ui;color:#e3d7f0}
+.agame .ainfo small{font:12px system-ui;color:#a99bbf;margin-top:3px}
+.agame.soon{opacity:.5;border-style:dashed;cursor:default}
+/* ===================== Connect 4 ===================== */
+.c4rec{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:4px 0 8px}
+.c4rec div{display:flex;flex-direction:column;align-items:center;padding:10px 4px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(240,196,92,.3)}
+.c4rec b{font:900 22px Cinzel,Georgia,serif;color:#f6d27a}.c4rec span{font:11px system-ui;color:#a99bbf}
+.c4menu .lux-cta,.c4menu .lux-btn{width:100%;margin-top:8px}
+.c4players{display:flex;align-items:center;justify-content:center;gap:10px;margin:6px 0 8px}
+.c4p{display:flex;align-items:center;gap:7px;padding:7px 14px;border-radius:999px;background:rgba(0,0,0,.3);border:2px solid rgba(255,255,255,.12);color:#f3e6c8;font:700 15px system-ui;max-width:42%}
+.c4p b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.c4p s{flex:none;width:16px;height:16px;border-radius:50%;box-shadow:inset 0 -3px 4px rgba(0,0,0,.35),inset 0 2px 3px rgba(255,255,255,.4)}
+.c4p.on{border-color:#f0c45c;box-shadow:0 0 12px rgba(240,196,92,.45)}
+.c4players .vs{color:#a99bbf;font:900 13px system-ui}
+.c4status{text-align:center;min-height:50px;margin-bottom:8px;color:#f3e6c8}
+.c4status b{display:block;font:900 22px Cinzel,Georgia,serif}.c4status.mine b{color:#f6d27a}
+.c4status span{font:14px system-ui;color:#a99bbf}
+.c4c{font-style:normal;font:900 18px system-ui;letter-spacing:3px;color:#f6d27a}
+.c4wrap{position:relative;margin:0 auto;width:min(100%,460px)}
+.c4board{display:grid;grid-template-columns:repeat(7,1fr);padding:3.5%;border-radius:20px;
+  background:linear-gradient(180deg,#3550d6,#2236a8);border:3px solid #f0c45c;box-shadow:0 14px 30px rgba(0,0,0,.55),inset 0 2px 0 rgba(255,255,255,.25)}
+.c4board{gap:min(2vw,9px)}
+.c4h{position:relative;aspect-ratio:1;border-radius:50%;background:#140d22;box-shadow:inset 0 4px 6px rgba(0,0,0,.7)}
+.disc{position:absolute;inset:6%;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.55),transparent 38%),var(--c);
+  box-shadow:inset 0 -5px 8px rgba(0,0,0,.35),0 2px 3px rgba(0,0,0,.4)}
+.disc.drop{animation:c4drop calc(.12s + var(--d) * .055s) cubic-bezier(.45,0,.9,.6) both}
+@keyframes c4drop{from{transform:translateY(calc(var(--d) * -112% - 60%))}to{transform:none}}
+.disc.win{animation:c4win .8s ease-in-out infinite alternate;box-shadow:0 0 0 3px #fff,0 0 16px 4px var(--c)}
+@keyframes c4win{to{transform:scale(.86)}}
+.c4cols{position:absolute;inset:0;display:grid;grid-template-columns:repeat(7,1fr);padding:0 3.5%;z-index:2}
+.c4col{border:0;background:transparent;border-radius:12px;cursor:pointer}
+.c4wrap.live .c4col:not([disabled]):active{background:rgba(255,255,255,.12)}
+.c4end{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.c4end .lux-cta,.c4end .lux-btn{width:100%}
+.c4riv{margin:0;text-align:center;color:#d8c9e6;font:14px system-ui}.c4riv b{color:#f6d27a}
+.c4inv{margin-top:14px}.c4inv .invrow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.c4menu .joinrow{display:flex;gap:8px;margin-top:8px}
+.c4menu .joinrow .txt.code{flex:0 0 120px;width:120px;margin:0;text-align:center;font:900 20px system-ui;letter-spacing:4px;text-transform:uppercase}
+.c4menu .joinrow .lux-btn{flex:1;width:auto;margin:0}
+.corner-btns.arc{display:flex;gap:8px}
 
 </style>
 </head>
@@ -978,7 +1034,7 @@ button,.card,.mtile,[data-a]{touch-action:manipulation;-webkit-user-select:none;
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script>window.SUPER_TOCK_FIREBASE = {"apiKey":"AIzaSyCN0eAzW7qH4pUAIQc6UZVzO-Is4Xve2wc","authDomain":"super-tock-7b8e2.firebaseapp.com","databaseURL":"https://super-tock-7b8e2-default-rtdb.firebaseio.com","projectId":"super-tock-7b8e2","storageBucket":"super-tock-7b8e2.firebasestorage.app","messagingSenderId":"70900079089","appId":"1:70900079089:web:5946d4b1a71152edb80c50","measurementId":"G-9B3N30TTK7"}; window.SUPER_TOCK_BOARDS = true; window.SUPER_TOCK_BUILD = '20261127123459';</script>
+<script>window.SUPER_TOCK_FIREBASE = {"apiKey":"AIzaSyCN0eAzW7qH4pUAIQc6UZVzO-Is4Xve2wc","authDomain":"super-tock-7b8e2.firebaseapp.com","databaseURL":"https://super-tock-7b8e2-default-rtdb.firebaseio.com","projectId":"super-tock-7b8e2","storageBucket":"super-tock-7b8e2.firebasestorage.app","messagingSenderId":"70900079089","appId":"1:70900079089:web:5946d4b1a71152edb80c50","measurementId":"G-9B3N30TTK7"}; window.SUPER_TOCK_BOARDS = true; window.SUPER_TOCK_BUILD = '20261212003207';</script>
 <div id="app"></div>
 <script>
 // ===== Super Tock engine (pure game logic, no DOM) =====
@@ -1680,7 +1736,8 @@ function render(){
   clearTimeout(aiTimer);
   const same = _lastScreen === screen, y0 = window.scrollY;
   _lastScreen = screen;
-  if (screen === 'home') app.innerHTML = homeHTML();
+  if (window.EXTRA_SCREENS && EXTRA_SCREENS[screen]) { app.innerHTML = EXTRA_SCREENS[screen](); if (!same) window.scrollTo(0, 0); }
+  else if (screen === 'home') app.innerHTML = homeHTML();
   else if (screen === 'setup') app.innerHTML = setupHTML();
   else if (screen === 'rules') { const y = window.scrollY; app.innerHTML = rulesHTML(); window.scrollTo(0, y); return; }
   else if (screen === 'how') app.innerHTML = howHTML();
@@ -5664,6 +5721,394 @@ document.addEventListener('focusout', e => {
     } catch (x) {}
   }, 50);
 }, true);
+
+// ===================== Arcade + Connect 4 =====================
+// The app opens to the Arcade. Super Tock is one game in it; Connect 4 is the second.
+// Connect 4 online lives under games/c4XXXX in the same database: meta (players), state (moves), rm (rematch votes).
+
+// ---------- engine ----------
+const C4W = 7, C4H = 6;
+function c4Board(moves){
+  const b = Array.from({length:C4W}, () => []);
+  for (let i = 0; i < moves.length; i++) b[+moves[i]].push(i % 2);
+  return b;
+}
+function c4Win(b){
+  const at = (c, r) => (c >= 0 && c < C4W && r >= 0 && r < C4H && b[c][r] !== undefined) ? b[c][r] : -1;
+  for (let c = 0; c < C4W; c++) for (let r = 0; r < C4H; r++) {
+    const p = at(c, r); if (p < 0) continue;
+    for (const [dc, dr] of [[1,0],[0,1],[1,1],[1,-1]]) {
+      if (at(c + dc, r + dr) === p && at(c + 2*dc, r + 2*dr) === p && at(c + 3*dc, r + 3*dr) === p)
+        return {p, cells:[0,1,2,3].map(k => [c + k*dc, r + k*dr])};
+    }
+  }
+  return null;
+}
+function c4Result(moves){
+  const b = c4Board(moves), w = c4Win(b);
+  if (w) return {over:true, winner:w.p, cells:w.cells};
+  if (moves.length >= C4W * C4H) return {over:true, winner:-1, cells:[]};
+  return {over:false};
+}
+const c4Legal = (b, c) => b[c].length < C4H;
+
+// computer: alpha-beta search on a flat grid
+function c4AI(moves, level){
+  const g = new Int8Array(C4W * C4H).fill(-1), h = new Int8Array(C4W);
+  for (let i = 0; i < moves.length; i++) { const c = +moves[i]; g[c * C4H + h[c]] = i % 2; h[c]++; }
+  const me = moves.length % 2, ORDER = [3, 2, 4, 1, 5, 0, 6];
+  const cell = (c, r) => g[c * C4H + r];
+  function wins(c, r, p){
+    for (const [dc, dr] of [[1,0],[0,1],[1,1],[1,-1]]) {
+      let n = 1;
+      for (let k = 1; k < 4; k++) { const cc = c + dc*k, rr = r + dr*k; if (cc < 0 || cc >= C4W || rr < 0 || rr >= C4H || cell(cc, rr) !== p) break; n++; }
+      for (let k = 1; k < 4; k++) { const cc = c - dc*k, rr = r - dr*k; if (cc < 0 || cc >= C4W || rr < 0 || rr >= C4H || cell(cc, rr) !== p) break; n++; }
+      if (n >= 4) return true;
+    }
+    return false;
+  }
+  function score(p){
+    let s = 0;
+    for (let r = 0; r < C4H; r++) if (cell(3, r) === p) s += 3; else if (cell(3, r) === 1 - p) s -= 3;
+    for (let c = 0; c < C4W; c++) for (let r = 0; r < C4H; r++) for (const [dc, dr] of [[1,0],[0,1],[1,1],[1,-1]]) {
+      const ec = c + 3*dc, er = r + 3*dr; if (ec >= C4W || er < 0 || er >= C4H) continue;
+      let a = 0, o = 0;
+      for (let k = 0; k < 4; k++) { const v = cell(c + dc*k, r + dr*k); if (v === p) a++; else if (v === 1 - p) o++; }
+      if (o === 0) s += a === 3 ? 6 : a === 2 ? 2 : 0;
+      if (a === 0) s -= o === 3 ? 8 : o === 2 ? 2 : 0;
+    }
+    return s;
+  }
+  let nodes = 0;
+  function nega(depth, alpha, beta, p, filled){
+    nodes++;
+    if (filled === C4W * C4H) return 0;
+    for (const c of ORDER) if (h[c] < C4H && wins(c, h[c], p)) return 100000 - filled;   // win now
+    if (depth === 0) return score(p);
+    let best = -1e9;
+    for (const c of ORDER) {
+      if (h[c] >= C4H) continue;
+      g[c * C4H + h[c]] = p; h[c]++;
+      const v = -nega(depth - 1, -beta, -alpha, 1 - p, filled + 1);
+      h[c]--; g[c * C4H + h[c]] = -1;
+      if (v > best) best = v; if (v > alpha) alpha = v; if (alpha >= beta) break;
+    }
+    return best;
+  }
+  const legal = ORDER.filter(c => h[c] < C4H);
+  if (level === 'easy' && Math.random() < 0.55) {
+    for (const c of legal) if (wins(c, h[c], me)) return c;
+    return legal[Math.floor(Math.random() * legal.length)];
+  }
+  const depth = level === 'easy' ? 2 : level === 'medium' ? 4 : 8;
+  let bestC = legal[0], bestV = -1e9;
+  for (const c of legal) {
+    g[c * C4H + h[c]] = me; h[c]++;
+    const v = wins(c, h[c] - 1, me) ? 1e6 : -nega(depth - 1, -1e9, -bestV, 1 - me, moves.length + 1);
+    h[c]--; g[c * C4H + h[c]] = -1;
+    if (v > bestV) { bestV = v; bestC = c; }
+  }
+  return bestC;
+}
+
+// ---------- state ----------
+const C4 = {mode:null, moves:'', first:0, level:'hard', names:['You', 'Computer'], cols:['#e5484d', '#f5b301'], me:0,
+  busy:false, timer:null, code:null, host:false, meta:null, unsub:[], spec:false, rm:{}, g:0, left:null, counted:null, lastDrop:-1};
+let C4STATS = LS.get('st.c4', {w:0, l:0, d:0, streak:0, best:0, riv:{}});
+function c4Save(){
+  LS.set('st.c4', C4STATS);
+  try { if (ME && AUTH_ON) firebase.database().ref('users/' + ME.uid + '/c4').set(C4STATS).catch(() => {}); } catch (e) {}
+}
+let c4Pulled = null;
+function c4Pull(){
+  if (!ME || !AUTH_ON || c4Pulled === ME.uid) return; c4Pulled = ME.uid;
+  try { firebase.database().ref('users/' + ME.uid + '/c4').once('value').then(s => {
+    const v = s.val(); if (v && (v.w + v.l + v.d) > (C4STATS.w + C4STATS.l + C4STATS.d)) { C4STATS = Object.assign({riv:{}}, v); LS.set('st.c4', C4STATS); if (screen === 'c4') render(); }
+  }).catch(() => { c4Pulled = null; }); } catch (e) { c4Pulled = null; }
+}
+function myColor(){ const s = profile.skin && SKIN(profile.skin); return s && s.basic ? s.base : COLORS[0]; }
+function pickCols(a, b){ if (!b || b.toLowerCase() === a.toLowerCase()) b = a.toLowerCase() === COLORS[3] ? COLORS[0] : COLORS[3]; return [a, b]; }
+// whose seat sits on which piece: piece 0 always moves first
+function seatOfPiece(p){ return C4.first === 0 ? p : 1 - p; }       // seat index (0 = host/you vs computer)
+const myPiece = () => C4.first === C4.me ? 0 : 1;
+const c4Turn = () => C4.moves.length % 2;                            // piece to move
+
+// ---------- the arcade ----------
+function arcadeHTML(){
+  const s = C4STATS, tock = LS.get('st.game2', null);
+  const tockLv = typeof levelOf === 'function' ? levelOf(curXP(ACH.stats)).lv : 1;
+  return `<div class="scr lux arcade">
+    <div class="corner-btns arc">${(() => { if (typeof FR === 'undefined' || !NET) return ''; const r = FR.uid ? frRequests().length : 0, n = FR.uid ? frOnlineCount() : 0;
+      return `<button class="cbtn gold" data-a="fropen" aria-label="Friends">${ICON.people}${r ? `<em class="frbadge">${r}</em>` : n ? `<em class="frbadge on">${n}</em>` : ''}</button>`; })()}<button class="cbtn gold" data-a="profile" aria-label="Profile">${ICON.user || ICON.crown}</button></div>
+    <div class="arctitle"><small>THE</small><b>ARCADE</b><span>Pick a game</span></div>
+    <button class="agame tock" data-a="go-tock">
+      <div class="aart"><svg viewBox="0 0 1000 1000">${heroBoard()}</svg></div>
+      <div class="ainfo"><b>SUPER TOCK</b><span>Race your marbles home</span><small>Level ${tockLv}${tock && tock.G && tock.G.phase !== 'over' ? ' · game in progress' : ''}</small></div>
+    </button>
+    <button class="agame c4" data-a="go-c4">
+      <div class="aart">${c4Mini()}</div>
+      <div class="ainfo"><b>CONNECT 4</b><span>Four in a row wins</span><small>${s.w} wins · ${s.l} losses${s.streak > 1 ? ` · ${s.streak} in a row` : ''}</small></div>
+    </button>
+    <div class="agame soon"><div class="aart">🂡</div><div class="ainfo"><b>TEXAS HOLD’EM</b><span>Coming soon</span></div></div>
+  </div>`;
+}
+function c4Mini(){
+  const pat = ['......', '1.....', '01....', '010...', '1001..', '0.....', '.....'];
+  let s = '<svg viewBox="0 0 140 122"><rect x="2" y="2" width="136" height="118" rx="12" fill="#2a3fb8" stroke="#f0c45c" stroke-width="3"/>';
+  for (let c = 0; c < 7; c++) for (let r = 0; r < 6; r++) {
+    const v = pat[c][r], cx = 14 + c * 18.7, cy = 106 - r * 18;
+    s += `<circle cx="${cx}" cy="${cy}" r="7.4" fill="${v === '0' ? '#e5484d' : v === '1' ? '#f5b301' : '#140d22'}"/>`;
+  }
+  return s + '</svg>';
+}
+
+// ---------- Connect 4 menu ----------
+function c4MenuHTML(){
+  c4Pull();
+  const s = C4STATS, lvl = C4.level;
+  const lb = (v, t) => `<button class="${lvl === v ? 'on' : ''}" data-a="c4lvl" data-v="${v}">${t}</button>`;
+  const pre = (new URLSearchParams(location.search).get('c4') || '').toUpperCase();
+  return `<div class="scr lux c4menu">${lhdr('', 'go-arcade').replace('SUPER TOCK', 'CONNECT 4')}
+    <div class="c4rec"><div><b>${s.w}</b><span>Wins</span></div><div><b>${s.l}</b><span>Losses</span></div><div><b>${s.d}</b><span>Draws</span></div><div><b>${s.best}</b><span>Best streak</span></div></div>
+    <h3 class="lh3">VS COMPUTER</h3>
+    <div class="lseg">${lb('easy', 'Easy')}${lb('medium', 'Medium')}${lb('hard', 'Hard')}</div>
+    <button class="lux-cta" data-a="c4cpu"><span class="tri"></span> PLAY</button>
+    <h3 class="lh3">VS A FRIEND</h3>
+    ${NET ? `<button class="lux-btn" data-a="c4host">${ICON.crown}<span>HOST A GAME</span></button>
+    <div class="joinrow"><input class="txt code" id="c4code" maxlength="4" placeholder="CODE" value="${esc(pre)}" autocapitalize="characters" autocomplete="off"><button class="lux-btn" data-a="c4join">${ICON.people}<span>JOIN</span></button></div>
+    <p class="hint center">Host a game, then invite a friend or send them the code.</p>` : '<p class="hint center">Online games work on supertock.com.</p>'}
+    <button class="lux-btn" data-a="c4pass">${ICON.people}<span>PASS & PLAY ON THIS PHONE</span></button>
+    <h3 class="lh3">HOW TO PLAY</h3>
+    <p class="hint">Take turns dropping a disc into a column. First to get four of their color in a row (across, up and down, or diagonal) wins.</p>
+  </div>`;
+}
+
+// ---------- the game screen ----------
+function c4Names(){
+  if (C4.mode === 'online' && C4.meta) return [C4.meta.p0 ? C4.meta.p0.name : 'Host', C4.meta.p1 ? C4.meta.p1.name : 'Waiting…'];
+  return C4.names;
+}
+function c4GameHTML(){
+  const n = c4Names(), res = c4Result(C4.moves), turnP = c4Turn(), turnSeat = seatOfPiece(turnP);
+  const pieceCol = p => C4.cols[seatOfPiece(p)];
+  const waiting = C4.mode === 'online' && (!C4.meta || !C4.meta.p1);
+  const mine = !res.over && !waiting && !C4.spec && (C4.mode === 'pass' || turnP === myPiece());
+  let status;
+  if (waiting) status = `<b>Waiting for a friend…</b><span>Code <em class="c4c">${C4.code}</em></span>`;
+  else if (res.over) status = res.winner < 0 ? '<b>It’s a draw</b>' : `<b>${esc(n[seatOfPiece(res.winner)])} wins!</b>`;
+  else if (C4.left) status = `<b>${esc(C4.left)} left the game</b>`;
+  else status = mine ? `<b>${C4.mode === 'pass' ? esc(n[turnSeat]) + '’s' : 'Your'} turn</b><span>Tap a column</span>` : `<b>${esc(n[turnSeat])}’s turn</b><span>${C4.mode === 'cpu' ? 'Thinking…' : 'Waiting…'}</span>`;
+  const b = c4Board(C4.moves), winSet = new Set((res.cells || []).map(([c, r]) => c + ',' + r));
+  let cells = '';
+  for (let r = C4H - 1; r >= 0; r--) for (let c = 0; c < C4W; c++) {
+    const v = b[c][r], drop = (c + ',' + r) === C4.lastDropKey;
+    cells += `<i class="c4h">${v !== undefined ? `<s class="disc ${winSet.has(c + ',' + r) ? 'win' : ''} ${drop ? 'drop' : ''}" style="--c:${pieceCol(v)};--d:${C4H - r}"></s>` : ''}</i>`;
+  }
+  const chip = (seat) => `<div class="c4p ${!res.over && !waiting && turnSeat === seat ? 'on' : ''}"><s style="background:${C4.cols[seat]}"></s><b>${esc(n[seat])}</b></div>`;
+  const over = res.over || C4.left;
+  return `<div class="scr lux c4game">${lhdr('', 'c4exit').replace('SUPER TOCK', 'CONNECT 4')}
+    <div class="c4players">${chip(0)}<span class="vs">VS</span>${chip(1)}</div>
+    <div class="c4status ${mine ? 'mine' : ''}">${status}</div>
+    <div class="c4wrap ${mine ? 'live' : ''}"><div class="c4cols">${[0,1,2,3,4,5,6].map(c => `<button class="c4col" data-a="c4drop" data-c="${c}" aria-label="Column ${c + 1}" ${mine && c4Legal(b, c) ? '' : 'disabled'}></button>`).join('')}</div>
+      <div class="c4board">${cells}</div></div>
+    ${over ? c4EndHTML(res) : (waiting && C4.host ? c4InviteHTML() : '')}
+  </div>`;
+}
+function c4EndHTML(res){
+  if (C4.mode !== 'online') return `<div class="c4end"><button class="lux-cta" data-a="c4again"><span>↻</span> REMATCH</button><button class="lux-btn" data-a="c4exit"><span>DONE</span></button></div>`;
+  if (C4.spec) return `<div class="c4end"><p class="hint center">Waiting to see if they run it back…</p><button class="lux-btn" data-a="c4exit"><span>LEAVE</span></button></div>`;
+  if (C4.left) return `<div class="c4end"><button class="lux-btn" data-a="c4exit"><span>BACK</span></button></div>`;
+  const pids = [C4.meta.p0 && C4.meta.p0.pid, C4.meta.p1 && C4.meta.p1.pid], mine = C4.rm[ON.pid], other = pids.find(p => p !== ON.pid);
+  const riv = c4RivLine();
+  return `<div class="c4end">${riv}<button class="lux-cta ${mine ? 'ready' : ''}" data-a="c4rm"><span>↻</span> ${mine ? (C4.rm[other] ? 'STARTING…' : 'WAITING FOR THEM…') : C4.rm[other] ? 'REMATCH (THEY’RE READY)' : 'REMATCH'}</button><button class="lux-btn" data-a="c4exit"><span>LEAVE</span></button></div>`;
+}
+function c4RivLine(){
+  const o = c4Opp(); if (!o || !o.uid) return '';
+  const r = C4STATS.riv[o.uid]; if (!r) return '';
+  return `<p class="c4riv">You vs ${esc(o.name)}: <b>${r.w}</b>–<b>${r.l}</b>${r.d ? ` (${r.d} draws)` : ''}</p>`;
+}
+function c4InviteHTML(){
+  const link = `${location.origin}${location.pathname}?c4=${C4.code}`;
+  const fr = typeof FR !== 'undefined' && FR.uid ? Object.keys(FR.list).filter(u => frInfo(u).rank < 3) : [];
+  return `<div class="c4inv"><div class="invrow">${fr.length ? fr.map(u => `<button class="frbtn go" data-a="c4invite" data-u="${esc(u)}">Invite ${esc((FR.on[u] && FR.on[u].n) || FR.list[u])}</button>`).join('') : ''}
+    <button class="lux-btn" data-a="c4share" data-link="${esc(link)}">${ICON.flag}<span>SHARE LINK</span></button></div>
+    <p class="hint center">${fr.length ? 'Friends online right now are listed above.' : 'Send the link, or have them enter the code in Connect 4.'}</p></div>`;
+}
+
+// ---------- playing ----------
+function c4Start(mode){
+  c4Stop();
+  Object.assign(C4, {mode, moves:'', me:0, busy:false, spec:false, rm:{}, left:null, counted:null, lastDropKey:null, code:null, meta:null});
+  if (mode === 'cpu') { C4.first = Math.random() < 0.5 ? 0 : 1; C4.names = [profile.name || 'You', 'Computer']; C4.cols = pickCols(myColor(), COLORS[3]); }
+  if (mode === 'pass') { C4.first = 0; C4.names = ['Player 1', 'Player 2']; C4.cols = [COLORS[0], COLORS[3]]; }
+  screen = 'c4game'; render(); c4Next();
+}
+function c4Next(){
+  clearTimeout(C4.timer);
+  const res = c4Result(C4.moves);
+  if (res.over) { c4Count(res); return; }
+  if (C4.mode === 'cpu' && c4Turn() !== myPiece()) {
+    C4.busy = true;
+    C4.timer = setTimeout(() => { const c = c4AI(C4.moves, C4.level); C4.busy = false; c4Apply(c); }, 450);
+  }
+}
+function c4Apply(c){
+  const b = c4Board(C4.moves); if (!c4Legal(b, c) || c4Result(C4.moves).over) return false;
+  C4.lastDropKey = c + ',' + b[c].length;
+  C4.moves += c; vib(15);
+  if (screen === 'c4game') render();
+  c4Next(); return true;
+}
+function c4Count(res){
+  const key = (C4.code || 'local') + ':' + C4.g + ':' + C4.moves;
+  if (C4.counted === key || C4.mode === 'pass' || C4.spec) return;
+  C4.counted = key;
+  const mine = myPiece(), S = C4STATS;
+  const out = res.winner < 0 ? 'd' : res.winner === mine ? 'w' : 'l';
+  S[out]++; if (out === 'w') { S.streak++; S.best = Math.max(S.best, S.streak); } else if (out === 'l') S.streak = 0;
+  const o = c4Opp();
+  if (C4.mode === 'online' && o && o.uid) { const r = S.riv[o.uid] || {n:o.name, w:0, l:0, d:0}; r.n = o.name; r[out]++; S.riv[o.uid] = r; }
+  c4Save();
+  if (out === 'w') vib([40, 60, 40]);
+  if (screen === 'c4game') setTimeout(() => render(), 50);
+}
+function c4Opp(){ if (C4.mode !== 'online' || !C4.meta) return null; const o = C4.me === 0 ? C4.meta.p1 : C4.meta.p0; return o || null; }
+
+// ---------- online ----------
+const c4p = x => `games/c4${C4.code}/${x}`;
+function c4Stop(){ for (const u of C4.unsub) try { u(); } catch (e) {} C4.unsub = []; clearTimeout(C4.timer); }
+function c4Me(){ return {pid:ON.pid, name:(profile.name || (ME && ME.name) || 'Player').trim().slice(0, 14), uid:ME ? ME.uid : null, col:myColor()}; }
+async function c4Host(){
+  if (!(profile.name || '').trim() && !ME) { flash('Set your name in Super Tock first'); }
+  c4Stop();
+  Object.assign(C4, {mode:'online', host:true, me:0, spec:false, moves:'', first:0, g:0, rm:{}, left:null, counted:null, lastDropKey:null, code:newCode()});
+  C4.meta = {p0:c4Me(), created:Date.now()};
+  await NET.write(`games/c4${C4.code}`, {meta:C4.meta, state:{g:0, first:0, moves:''}, created:Date.now()});
+  c4Watch(); screen = 'c4game'; render();
+}
+async function c4Join(code){
+  code = String(code || '').trim().toUpperCase(); if (code.length !== 4) { flash('Enter the 4-letter code'); return false; }
+  c4Stop();
+  Object.assign(C4, {code, mode:'online', host:false, spec:false, rm:{}, left:null, counted:null, lastDropKey:null});
+  const meta = await NET.read(c4p('meta'));
+  if (!meta || !meta.p0) { flash('No Connect 4 game with that code'); C4.mode = null; return false; }
+  if (meta.p0.pid === ON.pid) C4.me = 0, C4.host = true;
+  else if (!meta.p1 || meta.p1.pid === ON.pid) { C4.me = 1; await NET.write(c4p('meta/p1'), c4Me()); }
+  else { C4.me = 1; C4.spec = true; flash('That game is full, so you’re watching'); }
+  c4Watch(); screen = 'c4game'; render(); return true;
+}
+function c4Watch(){
+  C4.unsub.push(NET.watch(c4p('meta'), v => {
+    if (!v) { if (C4.mode === 'online' && screen === 'c4game') { C4.left = C4.left || 'Your friend'; render(); } return; }
+    const had = C4.meta && C4.meta.p1; C4.meta = v;
+    const pc = pickCols(v.p0 ? v.p0.col : COLORS[0], v.p1 ? v.p1.col : COLORS[3]); C4.cols = pc;
+    if (v.left && v.left !== ON.pid && !C4.left) { const who = v.p0 && v.p0.pid === v.left ? v.p0.name : v.p1 && v.p1.pid === v.left ? v.p1.name : 'Your friend'; C4.left = who; }
+    if (!had && v.p1 && C4.host) vib([30, 40, 30]);
+    if (screen === 'c4game') render();
+  }));
+  C4.unsub.push(NET.watch(c4p('state'), v => {
+    if (!v) return;
+    const newGame = v.g !== C4.g;
+    if (newGame) { C4.g = v.g; C4.rm = {}; C4.counted = null; C4.lastDropKey = null; }
+    C4.first = v.first || 0;
+    const m = v.moves || '';
+    if (m !== C4.moves) {
+      if (m.length === C4.moves.length + 1 && m.startsWith(C4.moves)) { const c = +m[m.length - 1]; C4.lastDropKey = c + ',' + c4Board(C4.moves)[c].length; vib(15); }
+      C4.moves = m;
+    }
+    if (screen === 'c4game') render();
+    const res = c4Result(C4.moves); if (res.over) c4Count(res);
+  }));
+  C4.unsub.push(NET.watch(c4p('rm'), v => {
+    C4.rm = v || {};
+    if (C4.host && C4.meta && C4.meta.p0 && C4.meta.p1 && C4.rm[C4.meta.p0.pid] && C4.rm[C4.meta.p1.pid]) {
+      NET.write(c4p('rm'), null);
+      NET.write(c4p('state'), {g:C4.g + 1, first:1 - (C4.first || 0), moves:''});   // loser-ish rotation: whoever went second goes first
+    }
+    if (screen === 'c4game') render();
+  }));
+}
+function c4Send(c){
+  if (C4.spec || C4.mode !== 'online' || !C4.meta || !C4.meta.p1 || c4Turn() !== myPiece() || C4.left) return;
+  const b = c4Board(C4.moves); if (!c4Legal(b, c) || c4Result(C4.moves).over) return;
+  const m = C4.moves + c;
+  C4.lastDropKey = c + ',' + b[c].length; C4.moves = m; render();                       // show it right away
+  NET.write(c4p('state'), {g:C4.g, first:C4.first, moves:m});
+  const res = c4Result(m); if (res.over) c4Count(res);
+}
+async function c4Leave(){
+  if (C4.mode === 'online' && C4.code && !C4.spec) {
+    try { if (C4.host && !(C4.meta && C4.meta.p1)) await NET.del(`games/c4${C4.code}`); else await NET.write(c4p('meta/left'), ON.pid); } catch (e) {}
+  }
+  c4Stop(); C4.mode = null; C4.code = null;
+}
+
+// ---------- routing ----------
+window.EXTRA_SCREENS = Object.assign(window.EXTRA_SCREENS || {}, {arcade:arcadeHTML, c4:c4MenuHTML, c4game:c4GameHTML});
+// Super Tock's home gets a way back to the arcade
+const _homeC4 = homeHTML;
+homeHTML = function(){
+  return _homeC4().replace('<div class="corner-btns">', '<button class="cbtn gold arcback" data-a="go-arcade" aria-label="Arcade">‹</button><div class="corner-btns">');
+};
+window.addEventListener('click', async e => {
+  const t = e.target.closest('[data-a]'); if (!t) return;
+  const a = t.dataset.a;
+  const stop = () => { e.stopPropagation(); e.preventDefault(); };
+  if (a === 'go-arcade') { stop(); screen = 'arcade'; render(); }
+  else if (a === 'go-tock') { stop(); screen = 'home'; render(); }
+  else if (a === 'go-c4') { stop(); screen = 'c4'; render(); }
+  else if (a === 'c4lvl') { stop(); C4.level = t.dataset.v; LS.set('st.c4lvl', C4.level); render(); }
+  else if (a === 'c4cpu') { stop(); c4Start('cpu'); }
+  else if (a === 'c4pass') { stop(); c4Start('pass'); }
+  else if (a === 'c4again') { stop(); c4Start(C4.mode); }
+  else if (a === 'c4host') { stop(); await c4Host(); }
+  else if (a === 'c4join') { stop(); await c4Join((document.getElementById('c4code') || {}).value); }
+  else if (a === 'c4drop') {
+    stop(); const c = +t.dataset.c;
+    if (C4.mode === 'online') c4Send(c);
+    else if (!C4.busy && (C4.mode === 'pass' || c4Turn() === myPiece())) c4Apply(c);
+  }
+  else if (a === 'c4rm') { stop(); if (C4.mode === 'online' && !C4.rm[ON.pid]) { C4.rm[ON.pid] = true; render(); NET.write(c4p('rm/' + ON.pid), true); } }
+  else if (a === 'c4exit') { stop(); await c4Leave(); screen = 'c4'; render(); }
+  else if (a === 'c4share') {
+    stop(); const link = t.dataset.link;
+    try { if (navigator.share) { await navigator.share({title:'Connect 4', text:`Play me in Connect 4! Code ${C4.code}`, url:link}); return; } } catch (x) { return; }
+    try { await navigator.clipboard.writeText(link); flash('Link copied'); } catch (x) { flash('Code: ' + C4.code); }
+  }
+  else if (a === 'c4invite') {
+    stop(); const u = t.dataset.u;
+    NET.add(frPath.inbox(u), {t:'inv', g:'c4', f:ME.uid, n:ME.name, c:'c4' + C4.code, at:Date.now()});
+    t.textContent = 'Invited ✓'; t.disabled = true; flash('Invite sent');
+  }
+}, true);
+C4.level = LS.get('st.c4lvl', 'hard');
+
+// friends: presence, invites and joining/watching land in Connect 4
+if (typeof frState === 'function') {
+  const _frStateC4 = frState;
+  frState = function(){
+    if (screen === 'c4game' && C4.mode === 'online' && C4.code) return {s:C4.spec ? 'watch' : 'game', c:'c4' + C4.code, gm:'c4'};
+    return _frStateC4();
+  };
+  const _frGoC4 = frGo;
+  frGo = async function(code, watchPid){
+    if (code && /^c4[A-Z0-9]{4}$/.test(code)) {
+      if (typeof frClose === 'function') frClose();
+      if (!(await c4Join(code.slice(2)))) { screen = 'arcade'; render(); }
+      return;
+    }
+    return _frGoC4(code, watchPid);
+  };
+  const _drawBannerC4 = drawBanner;
+  drawBanner = function(){ _drawBannerC4(); const el = document.querySelector('#frban .tx'); const inv = typeof nextInvite === 'function' ? nextInvite() : null;
+    if (el && inv && /^c4/.test(inv.c || '')) el.innerHTML = `<b>${esc(inv.n || 'A friend')}</b> wants to play Connect 4`; };
+  const _frInfoC4 = frInfo;
+  frInfo = function(uid){ const i = _frInfoC4(uid); if (i.p && i.p.gm === 'c4' && i.rank === 1) i.txt = i.p.s === 'watch' ? 'Watching Connect 4' : 'Playing Connect 4'; return i; };
+}
+// open to the arcade unless a link says otherwise
+if (/[?&]c4=/.test(location.search) && NET) { screen = 'c4'; setTimeout(() => { const c = new URLSearchParams(location.search).get('c4'); if (c) c4Join(c); }, 600); }
+else if (screen === 'home' && !/[?&]join=/.test(location.search)) screen = 'arcade';
+render();
 
 </script>
 </body>
